@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from "next";
+import { config } from "@fortawesome/fontawesome-svg-core";
+import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
+
+config.autoAddCss = false;
 
 export const metadata: Metadata = {
   title: "Muhammad Yusuf Habibi — Portofolio",
   description:
-    "Portofolio Muhammad Yusuf Habibi — Produksi siaran, live production, event technical direction, multimedia dan audiovisual.",
+    "Portofolio Muhammad Yusuf Habibi — Broadcasting, Live Production, Event Technical Direction, dan Multimedia Audiovisual.",
 };
 
 export const viewport: Viewport = {

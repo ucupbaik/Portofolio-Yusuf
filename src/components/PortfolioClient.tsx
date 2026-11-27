@@ -1,6 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import {
   CertificateItem,
   EducationItem,
@@ -10,48 +17,13 @@ import {
   PortfolioData,
   ProjectItem,
 } from "@/types/portfolio";
+import {
+  getCertIcon,
+  getLinkIcon,
+  SKILL_FA_ICONS,
+  UI_ICONS,
+} from "@/lib/icons";
 import CmsDashboard from "./CmsDashboard";
-
-const SKILL_ICON_MAP: Record<string, string> = {
-  "Multi-camera": "MC",
-  "Video switching": "VS",
-  "Live streaming": "▶",
-  "OBS Studio": "OBS",
-  vMix: "vM",
-  Wirecast: "W",
-  Encoding: "ENC",
-  Monitoring: "◉",
-  Redundansi: "↻",
-  "Technical Direction": "TD",
-  "Show Calling": "SC",
-  Rundown: "≡",
-  "Stage Management": "ST",
-  "Crew Coordination": "CR",
-  "Vendor Management": "VN",
-  Logistik: "LOG",
-  "Mitigasi Risiko": "!",
-  "Blackmagic ATEM": "ATEM",
-  "Video Routing": "↗",
-  "Audio Mixer": "♫",
-  "LED/Videotron": "LED",
-  "LAN/WLAN": "NET",
-  Bandwidth: "BW",
-  "AV Integration": "AV",
-  "Hybrid Event": "HYB",
-  "Adobe Premiere Pro": "Pr",
-  "After Effects": "Ae",
-  Canva: "C",
-  Kepemimpinan: "★",
-  "Koordinasi tim": "TM",
-  Komunikasi: "MSG",
-  "Manajemen waktu": "⏱",
-  "Pemecahan masalah": "FIX",
-  "Kerja sama": "CO",
-  Adaptabilitas: "AD",
-  Ketelitian: "✓",
-  "Pengambilan keputusan": "DEC",
-  "Manajemen tekanan": "∞",
-};
 
 interface ModalContent {
   title: string;
@@ -71,6 +43,13 @@ interface PortfolioClientProps {
   currentYear?: number;
 }
 
+const sectionReveal = {
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.12 },
+  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+};
+
 export default function PortfolioClient({
   initialData,
   initialStorage,
@@ -81,7 +60,6 @@ export default function PortfolioClient({
     initialStorage
   );
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [modal, setModal] = useState<ModalContent | null>(null);
 
   // CMS Auth & Dashboard state
@@ -102,35 +80,20 @@ export default function PortfolioClient({
   const [msgSending, setMsgSending] = useState(false);
   const [toast, setToast] = useState("");
 
+  // Smooth scroll progress bar via Framer Motion
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
   function showToast(text: string) {
     setToast(text);
     setTimeout(() => setToast(""), 3500);
   }
 
-  // Scroll progress & Reveal IntersectionObserver
   useEffect(() => {
-    const onScroll = () => {
-      const max =
-        document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setLoginOpen(false);
@@ -138,12 +101,7 @@ export default function PortfolioClient({
       }
     };
     window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("keydown", onKeyDown);
-      observer.disconnect();
-    };
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   useEffect(() => {
@@ -153,7 +111,6 @@ export default function PortfolioClient({
     };
   }, [modal]);
 
-  // Check session when opening CMS
   async function handleBrandClick(e: React.MouseEvent) {
     e.preventDefault();
     try {
@@ -305,7 +262,10 @@ export default function PortfolioClient({
 
   return (
     <>
-      <div className="progress" style={{ width: `${scrollProgress}%` }} />
+      <motion.div
+        className="progress"
+        style={{ scaleX, transformOrigin: "0%", width: "100%" }}
+      />
 
       <header className="nav">
         <div className="nav-inner">
@@ -343,7 +303,7 @@ export default function PortfolioClient({
             aria-label="Buka navigasi"
             onClick={() => setMenuOpen((o) => !o)}
           >
-            ☰
+            <FontAwesomeIcon icon={menuOpen ? UI_ICONS.close : UI_ICONS.bars} />
           </button>
         </div>
       </header>
@@ -352,30 +312,78 @@ export default function PortfolioClient({
         {/* HERO */}
         <section className="hero" id="home">
           <div className="hero-grid">
-            <div className="reveal">
-              <div className="status">
+            <motion.div
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <motion.div
+                className="status"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.1, duration: 0.45 }}
+              >
                 <span className="pulse" /> {data.hero.status}
-              </div>
-              <div className="eyebrow" style={{ marginTop: 22 }}>
+              </motion.div>
+              <motion.div
+                className="eyebrow"
+                style={{ marginTop: 22 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.18, duration: 0.5 }}
+              >
                 {data.hero.eyebrow}
-              </div>
-              <h1>
+              </motion.div>
+              <motion.h1
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25, duration: 0.65 }}
+              >
                 {data.hero.headlineLine1}
                 <span>{data.hero.headlineHighlight}</span>
                 {data.hero.headlineLine2}
-              </h1>
-              <p className="hero-copy">{data.hero.description}</p>
-              <div className="hero-meta">
-                <a className="btn btn-primary" href="#proyek">
+              </motion.h1>
+              <motion.p
+                className="hero-copy"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35, duration: 0.6 }}
+              >
+                {data.hero.description}
+              </motion.p>
+              <motion.div
+                className="hero-meta"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45, duration: 0.55 }}
+              >
+                <motion.a
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="btn btn-primary"
+                  href="#proyek"
+                >
+                  <FontAwesomeIcon icon={UI_ICONS.video} />
                   Lihat proyek terpilih ↗
-                </a>
-                <a className="btn" href="#kontak">
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="btn"
+                  href="#kontak"
+                >
+                  <FontAwesomeIcon icon={UI_ICONS.email} />
                   Hubungi saya
-                </a>
-              </div>
-            </div>
+                </motion.a>
+              </motion.div>
+            </motion.div>
 
-            <div className="hero-photo-wrap reveal delay2">
+            <motion.div
+              className="hero-photo-wrap"
+              initial={{ opacity: 0, scale: 0.94, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ delay: 0.25, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="hero-photo"
@@ -387,28 +395,36 @@ export default function PortfolioClient({
                 <strong>{data.hero.photoName}</strong>
                 <span>{data.hero.photoTagline}</span>
               </div>
-            </div>
+            </motion.div>
           </div>
           <div className="scrollhint">Gulir untuk menjelajah</div>
         </section>
 
         {/* TENTANG */}
         <section id="tentang">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">{data.about.eyebrow}</div>
             <h2 className="section-title" style={{ whiteSpace: "pre-line" }}>
               {data.about.title}
             </h2>
             <p className="section-intro">{data.about.intro}</p>
             <div className="grid2">
-              <div className="panel">
+              <motion.div
+                className="panel"
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.25 }}
+              >
                 <h3>Profil profesional</h3>
                 <p className="about-text">{data.about.profileParagraph1}</p>
                 <p className="about-text" style={{ marginBottom: 0 }}>
                   {data.about.profileParagraph2}
                 </p>
-              </div>
-              <div className="panel">
+              </motion.div>
+              <motion.div
+                className="panel"
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.25 }}
+              >
                 <h3>Fokus pekerjaan</h3>
                 <ul className="list-clean">
                   {data.about.focusItems.map((item, idx) => (
@@ -417,14 +433,14 @@ export default function PortfolioClient({
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* PENGALAMAN */}
         <section id="pengalaman">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Pengalaman profesional</div>
             <h2 className="section-title">
               Peran, tanggung jawab
@@ -436,12 +452,17 @@ export default function PortfolioClient({
               pelaksanaan operasional.
             </p>
             <div className="timeline">
-              {data.experiences.map((exp) => (
-                <div
+              {data.experiences.map((exp, idx) => (
+                <motion.div
                   key={exp.id}
                   className="timeline-item"
                   role="button"
                   tabIndex={0}
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ delay: idx * 0.08, duration: 0.45 }}
+                  whileHover={{ x: 6 }}
                   onClick={() =>
                     openTimelineModal(exp, "Pengalaman profesional")
                   }
@@ -456,15 +477,15 @@ export default function PortfolioClient({
                   <h3>{exp.organization}</h3>
                   <b>{exp.role}</b>
                   <p>{exp.description}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* KOMPETENSI */}
         <section id="kompetensi">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Kemampuan</div>
             <h2 className="section-title">
               Keahlian teknis
@@ -476,45 +497,69 @@ export default function PortfolioClient({
               dukungan kampus, organisasi, dan proyek teknis.
             </p>
             <div className="grid2">
-              {data.skillGroups.map((group) => (
-                <div className="panel" key={group.id}>
+              {data.skillGroups.map((group, gIdx) => (
+                <motion.div
+                  className="panel"
+                  key={group.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ delay: gIdx * 0.07, duration: 0.45 }}
+                >
                   <h3>{group.title}</h3>
                   <div className="chips">
                     {group.items.map((skill) => (
-                      <span className="chip" key={skill}>
-                        {SKILL_ICON_MAP[skill] && (
-                          <span className="chip-icon">
-                            {SKILL_ICON_MAP[skill]}
-                          </span>
-                        )}
+                      <motion.span
+                        className="chip"
+                        key={skill}
+                        whileHover={{ y: -3, scale: 1.03 }}
+                        transition={{ duration: 0.18 }}
+                      >
+                        <span className="chip-icon">
+                          <FontAwesomeIcon
+                            icon={SKILL_FA_ICONS[skill] || UI_ICONS.award}
+                          />
+                        </span>
                         {skill}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
-            <div className="panel" style={{ marginTop: 18 }}>
-              <h3>Kemampuan personal</h3>
+            <motion.div
+              className="panel"
+              style={{ marginTop: 18 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45 }}
+            >
+              <h3>Kemampuan personal &amp; bahasa</h3>
               <div className="chips">
                 {data.personalSkills.map((skill) => (
-                  <span className="chip" key={skill}>
-                    {SKILL_ICON_MAP[skill] && (
-                      <span className="chip-icon">
-                        {SKILL_ICON_MAP[skill]}
-                      </span>
-                    )}
+                  <motion.span
+                    className="chip"
+                    key={skill}
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <span className="chip-icon">
+                      <FontAwesomeIcon
+                        icon={SKILL_FA_ICONS[skill] || UI_ICONS.award}
+                      />
+                    </span>
                     {skill}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </section>
 
         {/* PROYEK */}
         <section id="proyek">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Proyek &amp; acara terpilih</div>
             <h2 className="section-title">
               Pekerjaan yang pernah
@@ -526,8 +571,16 @@ export default function PortfolioClient({
               teknis. Dokumentasi visual dapat dikelola langsung melalui CMS.
             </p>
             <div className="cards">
-              {data.projects.map((proj) => (
-                <article className="card" key={proj.id}>
+              {data.projects.map((proj, idx) => (
+                <motion.article
+                  className="card"
+                  key={proj.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ delay: (idx % 3) * 0.08, duration: 0.45 }}
+                  whileHover={{ y: -6 }}
+                >
                   <div className="card-img">
                     {proj.imageUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -544,22 +597,24 @@ export default function PortfolioClient({
                     <div className="card-meta">{proj.meta}</div>
                     <h3>{proj.title}</h3>
                     <p>{proj.summary}</p>
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
                       className="btn btn-small"
                       onClick={() => openProjectModal(proj)}
                     >
                       Baca rincian ↗
-                    </button>
+                    </motion.button>
                   </div>
-                </article>
+                </motion.article>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* ORGANISASI */}
         <section id="organisasi">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Organisasi &amp; kepanitiaan</div>
             <h2 className="section-title">
               Belajar memimpin,
@@ -571,12 +626,17 @@ export default function PortfolioClient({
               kegiatan, komunikasi dan kerja lintas tim.
             </p>
             <div className="timeline">
-              {data.organizations.map((org) => (
-                <div
+              {data.organizations.map((org, idx) => (
+                <motion.div
                   key={org.id}
                   className="timeline-item"
                   role="button"
                   tabIndex={0}
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ delay: idx * 0.08, duration: 0.45 }}
+                  whileHover={{ x: 6 }}
                   onClick={() =>
                     openTimelineModal(org, "Organisasi & kepanitiaan")
                   }
@@ -591,15 +651,15 @@ export default function PortfolioClient({
                   <h3>{org.organization}</h3>
                   <b>{org.role}</b>
                   <p>{org.description}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* CAPSTONE */}
         <section id="capstone">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">{data.capstone.eyebrow}</div>
             <h2 className="section-title" style={{ whiteSpace: "pre-line" }}>
               {data.capstone.title}
@@ -612,9 +672,18 @@ export default function PortfolioClient({
                 <h3>Komponen sistem</h3>
                 <div className="chips">
                   {data.capstone.components.map((comp) => (
-                    <span className="chip" key={comp}>
+                    <motion.span
+                      className="chip"
+                      key={comp}
+                      whileHover={{ y: -3, scale: 1.03 }}
+                    >
+                      <span className="chip-icon">
+                        <FontAwesomeIcon
+                          icon={SKILL_FA_ICONS[comp] || UI_ICONS.award}
+                        />
+                      </span>
                       {comp}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
               </div>
@@ -629,22 +698,23 @@ export default function PortfolioClient({
                 </ul>
               </div>
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* PENDIDIKAN */}
         <section id="pendidikan">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Pendidikan</div>
             <h2 className="section-title">Latar belakang akademik.</h2>
             <div className="grid2">
               {data.educations.map((edu) => (
-                <div
+                <motion.div
                   key={edu.id}
                   className="panel"
                   role="button"
                   tabIndex={0}
                   style={{ cursor: "pointer" }}
+                  whileHover={{ y: -4 }}
                   onClick={() => openEducationModal(edu)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -677,19 +747,19 @@ export default function PortfolioClient({
                         borderRadius: 7,
                       }}
                     >
-                      ⌖
+                      <FontAwesomeIcon icon={UI_ICONS.location} />
                     </span>{" "}
                     {edu.mapLabel}
                   </a>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* SERTIFIKAT */}
         <section id="sertifikat">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Sertifikasi &amp; penugasan resmi</div>
             <h2 className="section-title">
               Pembelajaran, pengakuan
@@ -701,12 +771,17 @@ export default function PortfolioClient({
               asli dapat ditambahkan melalui CMS.
             </p>
             <div className="cert-grid">
-              {data.certificates.map((cert) => (
-                <div
+              {data.certificates.map((cert, idx) => (
+                <motion.div
                   key={cert.id}
                   className="cert-card"
                   role="button"
                   tabIndex={0}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ delay: (idx % 3) * 0.08, duration: 0.45 }}
+                  whileHover={{ y: -5 }}
                   onClick={() => openCertModal(cert)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -715,18 +790,20 @@ export default function PortfolioClient({
                     }
                   }}
                 >
-                  <div className="cert-icon">{cert.icon}</div>
+                  <div className="cert-icon">
+                    <FontAwesomeIcon icon={getCertIcon(cert.icon)} />
+                  </div>
                   <h3>{cert.title}</h3>
                   <p>{cert.subtitle}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* GALERI */}
         <section id="galeri">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Galeri dokumentasi</div>
             <h2 className="section-title">
               Potongan cerita
@@ -738,26 +815,43 @@ export default function PortfolioClient({
               dan momen personal yang dikelola melalui CMS.
             </p>
             <div className="gallery-grid" id="galleryGrid">
-              {data.gallery.map((tile) => (
-                <div
+              {data.gallery.map((tile, idx) => (
+                <motion.div
                   key={tile.id}
                   className="gallery-tile"
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ delay: idx * 0.06, duration: 0.45 }}
+                  whileHover={{ y: -4 }}
                   onClick={() => openGalleryModal(tile)}
                 >
-                  {tile.imageUrl && (
+                  {tile.imageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={tile.imageUrl} alt={tile.alt} loading="lazy" />
+                  ) : (
+                    <div
+                      style={{
+                        height: "100%",
+                        display: "grid",
+                        placeItems: "center",
+                        color: "#3f4752",
+                        fontSize: "2rem",
+                      }}
+                    >
+                      <FontAwesomeIcon icon={UI_ICONS.camera} />
+                    </div>
                   )}
                   <div className="tile-caption">{tile.caption}</div>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* TAUTAN */}
         <section id="tautan">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Tautan pilihan</div>
             <h2 className="section-title">
               Dokumen dan karya
@@ -770,8 +864,29 @@ export default function PortfolioClient({
             </p>
             <div className="links-grid">
               {data.links.map((lk) => (
-                <article className="link-card" key={lk.id}>
-                  <b>{lk.title}</b>
+                <motion.article
+                  className="link-card"
+                  key={lk.id}
+                  whileHover={{ y: -4 }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 10,
+                      marginBottom: 4,
+                    }}
+                  >
+                    <span
+                      style={{
+                        color: "var(--orange)",
+                        fontSize: "1.05rem",
+                      }}
+                    >
+                      <FontAwesomeIcon icon={getLinkIcon(lk.title)} />
+                    </span>
+                    <b>{lk.title}</b>
+                  </div>
                   <small>{lk.subtitle}</small>
                   {lk.url ? (
                     <a
@@ -791,15 +906,15 @@ export default function PortfolioClient({
                       {lk.placeholderText || "Dokumen dapat ditambahkan di CMS"}
                     </span>
                   )}
-                </article>
+                </motion.article>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* INSTAGRAM */}
         <section id="instagram">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Instagram Journal</div>
             <h2 className="section-title">Cerita yang saya bagikan.</h2>
             <p className="section-intro">
@@ -808,13 +923,26 @@ export default function PortfolioClient({
             </p>
             <div className="insta-grid">
               {data.instagram.map((ig) => (
-                <article className="insta-card" key={ig.id}>
+                <motion.article
+                  className="insta-card"
+                  key={ig.id}
+                  whileHover={{ y: -4 }}
+                >
                   <div className="insta-preview">
                     {ig.coverUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={ig.coverUrl} alt={ig.title} />
                     ) : (
-                      "Posting Instagram akan ditampilkan di sini setelah ditambahkan."
+                      <div style={{ display: "grid", gap: 10, placeItems: "center" }}>
+                        <FontAwesomeIcon
+                          icon={UI_ICONS.instagram}
+                          style={{ fontSize: "2rem", color: "var(--orange)" }}
+                        />
+                        <span>
+                          Posting Instagram akan ditampilkan di sini setelah
+                          ditambahkan.
+                        </span>
+                      </div>
                     )}
                   </div>
                   <div>
@@ -826,65 +954,78 @@ export default function PortfolioClient({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
+                      <FontAwesomeIcon icon={UI_ICONS.instagram} />
                       Kunjungi Instagram ↗
                     </a>
                   </div>
-                </article>
+                </motion.article>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* KONTAK */}
         <section id="kontak">
-          <div className="wrap reveal">
+          <motion.div className="wrap" {...sectionReveal}>
             <div className="contact-box">
               <div className="eyebrow">{data.contact.eyebrow}</div>
               <h2 style={{ whiteSpace: "pre-line" }}>{data.contact.title}</h2>
               <p className="section-intro">{data.contact.intro}</p>
               <div className="hero-meta">
-                <a
+                <motion.a
+                  whileHover={{ y: -3 }}
                   className="btn btn-primary contact-link"
                   href={`mailto:${data.contact.email}`}
                 >
-                  <span className="contact-icon">✉</span>
+                  <span className="contact-icon">
+                    <FontAwesomeIcon icon={UI_ICONS.email} />
+                  </span>
                   <span>
                     Surel<strong>{data.contact.email} ↗</strong>
                   </span>
-                </a>
-                <a
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -3 }}
                   className="btn contact-link"
                   href={data.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className="contact-icon">WA</span>
+                  <span className="contact-icon">
+                    <FontAwesomeIcon icon={UI_ICONS.whatsapp} />
+                  </span>
                   <span>
                     WhatsApp<strong>{data.contact.whatsappLabel}</strong>
                   </span>
-                </a>
-                <a
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -3 }}
                   className="btn contact-link"
                   href={data.contact.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className="contact-icon">in</span>
+                  <span className="contact-icon">
+                    <FontAwesomeIcon icon={UI_ICONS.linkedin} />
+                  </span>
                   <span>
                     LinkedIn<strong>{data.contact.linkedinLabel}</strong>
                   </span>
-                </a>
-                <a
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -3 }}
                   className="btn contact-link"
                   href={data.contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className="contact-icon">◎</span>
+                  <span className="contact-icon">
+                    <FontAwesomeIcon icon={UI_ICONS.instagram} />
+                  </span>
                   <span>
                     Instagram<strong>{data.contact.instagramLabel}</strong>
                   </span>
-                </a>
+                </motion.a>
               </div>
 
               {/* Form Pesan Langsung ke Database */}
@@ -924,25 +1065,27 @@ export default function PortfolioClient({
                   onChange={(e) => setMsgBody(e.target.value)}
                 />
                 <div style={{ gridColumn: "1 / -1" }}>
-                  <button
+                  <motion.button
+                    whileHover={{ y: -2, scale: 1.01 }}
+                    whileTap={{ scale: 0.98 }}
                     className="btn btn-primary"
                     type="submit"
                     disabled={msgSending}
                   >
-                    {msgSending ? "Mengirim..." : "Kirim Pesan ↗"}
-                  </button>
+                    <FontAwesomeIcon icon={UI_ICONS.send} />
+                    {msgSending ? "Mengirim..." : "Kirim Pesan"}
+                  </motion.button>
                 </div>
               </form>
             </div>
-          </div>
+          </motion.div>
         </section>
       </main>
 
       <footer className="footer">
         <div className="footer-inner">
           <span>
-            © {currentYear} Muhammad Yusuf Habibi · Portofolio
-            profesional
+            © {currentYear} Muhammad Yusuf Habibi · Portofolio profesional
           </span>
           <span>
             Dirancang untuk menampilkan pengalaman, karya, dan perjalanan.
@@ -951,129 +1094,151 @@ export default function PortfolioClient({
       </footer>
 
       {/* LOGIN MODAL CMS */}
-      {loginOpen && (
-        <div
-          className="cms-login-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="loginTitle"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setLoginOpen(false);
-          }}
-        >
-          <div className="login-card">
-            <div className="eyebrow">Area pengelola</div>
-            <h2 id="loginTitle">Masuk ke CMS</h2>
-            <p>
-              Autentikasi diverifikasi oleh server. Masukkan kredensial admin
-              untuk mengelola konten dan melihat pesan masuk.
-            </p>
-            <form onSubmit={handleLoginSubmit}>
-              <label htmlFor="cmsUser">Nama pengguna</label>
-              <input
-                id="cmsUser"
-                autoComplete="username"
-                required
-                autoFocus
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-              />
-              <label htmlFor="cmsPass">Kata sandi</label>
-              <input
-                id="cmsPass"
-                type="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-              <button
-                className="btn btn-primary"
-                style={{ marginTop: 16, width: "100%" }}
-                type="submit"
-                disabled={loginLoading}
-              >
-                {loginLoading ? "Memverifikasi..." : "Masuk ke Dashboard CMS"}
-              </button>
-            </form>
-            {loginError && <div className="login-error">{loginError}</div>}
-            <button
-              className="btn btn-small"
-              style={{ marginTop: 12 }}
-              onClick={() => setLoginOpen(false)}
+      <AnimatePresence>
+        {loginOpen && (
+          <motion.div
+            className="cms-login-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="loginTitle"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setLoginOpen(false);
+            }}
+          >
+            <motion.div
+              className="login-card"
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              transition={{ duration: 0.25 }}
             >
-              Kembali ke portfolio
-            </button>
-          </div>
-        </div>
-      )}
+              <div className="eyebrow">Area pengelola</div>
+              <h2 id="loginTitle">Masuk ke CMS</h2>
+              <p>
+                Autentikasi diverifikasi oleh server. Masukkan kredensial admin
+                untuk mengelola konten dan melihat pesan masuk.
+              </p>
+              <form onSubmit={handleLoginSubmit}>
+                <label htmlFor="cmsUser">Nama pengguna</label>
+                <input
+                  id="cmsUser"
+                  autoComplete="username"
+                  required
+                  autoFocus
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                />
+                <label htmlFor="cmsPass">Kata sandi</label>
+                <input
+                  id="cmsPass"
+                  type="password"
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button
+                  className="btn btn-primary"
+                  style={{ marginTop: 16, width: "100%" }}
+                  type="submit"
+                  disabled={loginLoading}
+                >
+                  {loginLoading ? "Memverifikasi..." : "Masuk ke Dashboard CMS"}
+                </button>
+              </form>
+              {loginError && <div className="login-error">{loginError}</div>}
+              <button
+                className="btn btn-small"
+                style={{ marginTop: 12 }}
+                onClick={() => setLoginOpen(false)}
+              >
+                Kembali ke portfolio
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* DETAIL POPUP MODAL */}
-      <div
-        className={`modal ${modal ? "open" : ""}`}
-        aria-hidden={!modal}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) setModal(null);
-        }}
-      >
-        <div className="modal-content">
-          <div className="modal-head">
-            <h3>{modal?.title || "Detail"}</h3>
-            <button className="close" onClick={() => setModal(null)}>
-              Tutup ✕
-            </button>
-          </div>
-          {modal && (
-            <div>
-              {modal.kicker && (
-                <div className="popup-kicker">{modal.kicker}</div>
-              )}
-              {modal.subtitle && (
-                <h2 className="popup-title">{modal.subtitle}</h2>
-              )}
-              {modal.meta && modal.meta.length > 0 && (
-                <div className="popup-meta">
-                  {modal.meta.map((m, idx) => (
-                    <span key={idx}>{m}</span>
-                  ))}
-                </div>
-              )}
-              {modal.imageUrl && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={modal.imageUrl}
-                  alt={modal.imageAlt || modal.title}
-                  style={{
-                    width: "100%",
-                    maxHeight: "70vh",
-                    objectFit: "contain",
-                    borderRadius: 14,
-                    marginTop: 12,
-                  }}
-                />
-              )}
-              {modal.sections?.map((sec, idx) => (
-                <div className="popup-section" key={idx}>
-                  <h4>{sec.heading}</h4>
-                  <p>{sec.text}</p>
-                </div>
-              ))}
-              {modal.linkUrl && (
-                <div style={{ marginTop: 16 }}>
-                  <a
-                    className="btn btn-primary btn-small"
-                    href={modal.linkUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {modal.linkLabel || "Buka Tautan ↗"}
-                  </a>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
+      <AnimatePresence>
+        {modal && (
+          <motion.div
+            className="modal open"
+            aria-hidden={false}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setModal(null);
+            }}
+          >
+            <motion.div
+              className="modal-content"
+              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 14, scale: 0.97 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="modal-head">
+                <h3>{modal.title}</h3>
+                <button className="close" onClick={() => setModal(null)}>
+                  Tutup <FontAwesomeIcon icon={UI_ICONS.close} />
+                </button>
+              </div>
+              <div>
+                {modal.kicker && (
+                  <div className="popup-kicker">{modal.kicker}</div>
+                )}
+                {modal.subtitle && (
+                  <h2 className="popup-title">{modal.subtitle}</h2>
+                )}
+                {modal.meta && modal.meta.length > 0 && (
+                  <div className="popup-meta">
+                    {modal.meta.map((m, idx) => (
+                      <span key={idx}>{m}</span>
+                    ))}
+                  </div>
+                )}
+                {modal.imageUrl && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={modal.imageUrl}
+                    alt={modal.imageAlt || modal.title}
+                    style={{
+                      width: "100%",
+                      maxHeight: "70vh",
+                      objectFit: "contain",
+                      borderRadius: 14,
+                      marginTop: 12,
+                    }}
+                  />
+                )}
+                {modal.sections?.map((sec, idx) => (
+                  <div className="popup-section" key={idx}>
+                    <h4>{sec.heading}</h4>
+                    <p>{sec.text}</p>
+                  </div>
+                ))}
+                {modal.linkUrl && (
+                  <div style={{ marginTop: 16 }}>
+                    <a
+                      className="btn btn-primary btn-small"
+                      href={modal.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {modal.linkLabel || "Buka Tautan ↗"}
+                    </a>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* CMS DASHBOARD */}
       {cmsOpen && authenticated && (
@@ -1094,4 +1259,3 @@ export default function PortfolioClient({
     </>
   );
 }
-

@@ -3,47 +3,52 @@ import { PortfolioData } from "@/types/portfolio";
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   hero: {
     status: "TERBUKA UNTUK PROYEK & KOLABORASI",
-    eyebrow: "Muhammad Yusuf Habibi · Purwokerto, Indonesia",
+    eyebrow: "Muhammad Yusuf Habibi · Purwokerto, Jawa Tengah",
     headlineLine1: "Di balik layar,",
     headlineHighlight: "semua harus",
     headlineLine2: "terhubung.",
     description:
-      "Saya bergerak di bidang produksi siaran, live production, arahan teknis, dan multimedia audiovisual—menghubungkan tim, perangkat, serta alur acara agar setiap momen berjalan lancar.",
+      "Lulusan S1 Teknik Telekomunikasi Telkom University Purwokerto dengan pengalaman di bidang broadcasting, live production, event production, dan multimedia audiovisual untuk acara berskala nasional maupun internasional.",
     photoUrl: "/images/yusuf-hero.jpg",
     photoAlt:
       "Foto utama Muhammad Yusuf Habibi mengenakan rompi merah Telkom University di alam terbuka",
-    photoName: "Muhammad Yusuf Habibi",
-    photoTagline: "Produksi · Teknologi · Koordinasi",
+    photoName: "Muhammad Yusuf Habibi, S.T.",
+    photoTagline: "Broadcasting · Technical Direction · AV Production",
   },
   about: {
     eyebrow: "Tentang saya",
     title: "Menghubungkan teknologi\ndan jalannya sebuah acara.",
     intro:
-      "Lulusan Teknik Telekomunikasi dengan pengalaman dalam produksi siaran, produksi acara, dan multimedia audiovisual melalui keterlibatan dalam kegiatan kampus, konferensi, serta acara berskala nasional dan internasional.",
+      "Berpengalaman dalam mengelola operasional produksi siaran langsung, produksi multi-kamera, technical direction, serta koordinasi kru dan vendor untuk berbagai kebutuhan acara berskala nasional maupun internasional.",
     profileParagraph1:
-      "Saya terbiasa bekerja di lingkungan produksi yang membutuhkan kesiapan teknis, koordinasi lintas divisi, ketelitian, serta respons cepat terhadap perubahan di lapangan. Pengalaman saya mencakup operasional siaran langsung multi-kamera, penyiapan perangkat audiovisual, pengelolaan alur teknis, koordinasi kru dan vendor, serta troubleshooting saat acara berlangsung.",
+      "Saya terbiasa bertindak sebagai Technical Director dan Show Coordinator pada berbagai jenis acara—mulai dari seminar, wisuda, acara korporat, turnamen esports, hingga konser—dengan menyelaraskan rundown bersama tim panggung, multimedia, audio, dan visual secara real-time.",
     profileParagraph2:
-      "Saya ingin terus berkembang di bidang broadcasting, television production, live streaming, production house, event production, dan bidang teknologi lain yang sejalan.",
+      "Memiliki minat karier pada bidang broadcasting, television production, live streaming, production house, event production, serta terbuka terhadap peluang pengembangan karier di bidang teknologi lainnya.",
     focusItems: [
       {
         title: "Produksi siaran langsung",
-        description: "multi-kamera, switching, streaming, encoding",
+        description:
+          "multi-kamera (Blackmagic ATEM, OBS, vMix), video routing, encoding & redundansi",
       },
       {
-        title: "Arahan teknis",
-        description: "rundown, show calling, koordinasi panggung dan kru",
+        title: "Arahan teknis & acara",
+        description:
+          "technical direction, show calling, sinkronisasi rundown, panggung & kru",
       },
       {
         title: "Integrasi audiovisual",
-        description: "routing, audio, visual, LED/videotron",
+        description:
+          "audio mixer, LED/videotron, hybrid event & pemantauan jaringan/bandwidth",
       },
       {
-        title: "Operasional acara",
-        description: "persiapan, vendor, logistik, mitigasi dan troubleshooting",
+        title: "Operasional & mitigasi",
+        description:
+          "koordinasi vendor, logistik, dry run & troubleshooting real-time zero-downtime",
       },
       {
-        title: "Teknologi multimedia",
-        description: "e-learning, laboratorium dan dukungan pembelajaran digital",
+        title: "Kemampuan bahasa",
+        description:
+          "Bahasa Indonesia (Aktif) · Bahasa Inggris (Dasar–Menengah; EPrT Score 403)",
       },
     ],
   },
@@ -51,27 +56,27 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     {
       id: "exp-meepo",
       date: "2023 — SEKARANG · FREELANCE",
-      organization: "Meepo Digital Projek",
-      role: "Event Specialist & Koordinator Teknis",
+      organization: "Meepo Digital Projek — Purwokerto, Jawa Tengah",
+      role: "Event Specialist & Technical Coordinator (Freelance)",
       description:
-        "Menangani koordinasi teknis dan produksi acara, menjadi Technical Director maupun Show Coordinator, mengoperasikan siaran multi-kamera, mengelola routing, encoding, sistem cadangan, serta koordinasi kru dan vendor.",
+        "Bertindak sebagai Technical Director dan Show Coordinator pada 5 jenis acara (seminar, wisuda, acara korporat, turnamen esports, konser) dengan menyelaraskan rundown bersama tim panggung, multimedia, audio, dan visual. Mengoperasikan live streaming multi-kamera (Blackmagic ATEM Switcher, OBS Studio, vMix), mengelola video routing, encoding, sistem cadangan (redundancy), koordinasi vendor dan kru lapangan, serta menangani gangguan sinyal video, audio, dan jaringan secara real-time.",
     },
     {
       id: "exp-internship",
       date: "2023 — 2026 · MAGANG",
       organization:
         "Telkom University Purwokerto — Advance Learning & Pusat Bahasa",
-      role: "Multimedia & E-Learning Support",
+      role: "Multimedia & E-Learning Support Intern",
       description:
-        "Mendukung e-learning, perangkat audiovisual, encoding dan live streaming. Melakukan troubleshooting jaringan, perangkat audiovisual, platform pembelajaran, serta dokumentasi solusi kendala teknis.",
+        "Mendukung operasional 4 komponen teknologi kampus (sistem e-learning, perangkat audiovisual, encoding, dan live streaming) untuk menunjang pembelajaran digital dan acara hybrid. Melakukan identifikasi dan troubleshooting pada 3 area teknis (jaringan, perangkat audiovisual, platform pembelajaran digital), serta mendokumentasikan analisis akar permasalahan dan prosedur penyelesaian.",
     },
     {
       id: "exp-aslab",
-      date: "2024 — 2025 · 2 SEMESTER",
+      date: "2024 — 2025 · 2 SEMESTER AKADEMIK",
       organization: "Telkom University Purwokerto",
       role: "Asisten Laboratorium E-Learning",
       description:
-        "Menyiapkan, mengonfigurasi, mengkalibrasi dan merawat perangkat keras serta perangkat lunak multimedia; mendampingi mahasiswa dan memastikan kesiapan fasilitas praktikum.",
+        "Menangani 2 aspek kesiapan fasilitas laboratorium (perangkat keras dan perangkat lunak multimedia) melalui persiapan, konfigurasi, kalibrasi, dan pemeliharaan sebelum praktikum. Mendampingi mahasiswa selama praktikum pada Semester Ganjil & Genap 2024/2025 serta memastikan ketersediaan dan fungsi perangkat sebelum dan sesudah praktikum.",
     },
   ],
   skillGroups: [
@@ -79,241 +84,245 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       id: "skill-broadcast",
       title: "Produksi siaran & streaming",
       items: [
-        "Multi-camera",
-        "Video switching",
-        "Live streaming",
-        "OBS Studio",
-        "vMix",
+        "Broadcast & Live Production",
+        "Multi-Camera Production",
+        "Video Switching (Blackmagic ATEM)",
+        "Video Routing & Encoding",
+        "Live Streaming (OBS Studio & vMix)",
         "Wirecast",
-        "Encoding",
-        "Monitoring",
         "Redundansi",
       ],
     },
     {
       id: "skill-direction",
-      title: "Arahan teknis & acara",
+      title: "Arahan teknis & manajemen acara",
       items: [
+        "Event Production Management",
         "Technical Direction",
+        "Technical Show Direction",
         "Show Calling",
-        "Rundown",
+        "Rundown Management & Synchronization",
         "Stage Management",
-        "Crew Coordination",
+        "Event Logistics",
         "Vendor Management",
-        "Logistik",
-        "Mitigasi Risiko",
+        "Crew Coordination",
       ],
     },
     {
       id: "skill-av",
       title: "Audio visual & infrastruktur",
       items: [
-        "Blackmagic ATEM",
-        "Video Routing",
-        "Audio Mixer",
-        "LED/Videotron",
+        "Audio-Visual Integration",
+        "Audio Mixer & LED/Videotron Integration",
+        "Hybrid Event Production",
+        "Production Equipment Setup",
         "LAN/WLAN",
         "Bandwidth",
-        "AV Integration",
-        "Hybrid Event",
       ],
     },
     {
       id: "skill-software",
       title: "Perangkat lunak & produksi konten",
       items: [
-        "Adobe Premiere Pro",
-        "After Effects",
-        "Canva",
+        "Blackmagic ATEM Switcher",
         "OBS Studio",
         "vMix",
         "Wirecast",
+        "Adobe Premiere Pro",
+        "After Effects",
+        "Canva",
       ],
     },
   ],
   personalSkills: [
     "Kepemimpinan",
-    "Koordinasi tim",
+    "Koordinasi Tim",
     "Komunikasi",
-    "Manajemen waktu",
-    "Pemecahan masalah",
-    "Kerja sama",
+    "Manajemen Waktu",
+    "Pemecahan Masalah",
+    "Kerja Sama Tim",
     "Adaptabilitas",
     "Ketelitian",
-    "Pengambilan keputusan",
-    "Manajemen tekanan",
+    "Pengambilan Keputusan",
+    "Manajemen Tekanan",
+    "Bahasa Indonesia (Aktif)",
+    "Bahasa Inggris (EPrT 403)",
   ],
   projects: [
     {
       id: "agers",
       badgeTitle: "AGERS & OETIC 2025",
-      badgeSubtitle: "Konferensi internasional · Hybrid",
-      meta: "Desember 2025 · 4 hari",
-      title: "AGERS & OETIC 2025",
+      badgeSubtitle: "Konferensi Internasional · Hybrid",
+      meta: "Desember 2025 · Purwokerto · 4 Hari",
+      title: "Konferensi Internasional AGERS & OETIC 2025",
       summary:
-        "Technical Lead & Live Streaming Operator. Mengelola kesiapan siaran, perangkat, jaringan, bandwidth dan transisi sesi luring–daring.",
+        "Technical Lead & Live Streaming Operator. Memimpin operasional teknis siaran langsung konferensi internasional berformat hybrid selama 4 hari.",
       role: "Technical Lead & Live Streaming Operator",
       responsibility:
-        "Memimpin operasional teknis siaran langsung konferensi hybrid, mengatur konfigurasi perangkat penyiaran, pemantauan jaringan dan alokasi bandwidth.",
+        "Memimpin operasional teknis siaran langsung konferensi internasional berformat hybrid, meliputi konfigurasi perangkat penyiaran, pemantauan jaringan, serta pengaturan alokasi bandwidth.",
       challenge:
-        "Menjaga kesiapan perangkat dan kestabilan koneksi selama rangkaian konferensi empat hari serta transisi sesi luring dan daring.",
+        "Mengawasi kesiapan perangkat dan menjaga kelancaran transisi antara sesi luring dan daring selama 4 hari pelaksanaan konferensi.",
       approach:
-        "Melakukan persiapan perangkat, koordinasi tim, pengecekan jaringan, serta pemantauan operasional sepanjang kegiatan.",
+        "Persiapan perangkat terstruktur, pemantauan jaringan aktif, alokasi bandwidth terukur, serta koordinasi teknis lintas sesi luring–daring.",
     },
     {
       id: "centive",
-      badgeTitle: "CENTIVE",
-      badgeSubtitle: "Conference · 3 edisi",
-      meta: "2023 · 2024 · 2025",
+      badgeTitle: "CENTIVE 2023–2025",
+      badgeSubtitle: "Konferensi Nasional · 3 Edisi",
+      meta: "2023 · 2024 · 2025 · Purwokerto",
       title: "Konferensi Nasional CENTIVE",
       summary:
-        "Technical Lead & Live Streaming Operator. Mengarahkan alur multimedia, siaran sesi pleno dan paralel, serta integrasi audio-visual.",
-      role: "Technical Lead & Live Streaming Operator",
+        "Technical Lead & Live Streaming Operator pada 3 edisi (2023, 2024, 2025) dengan capaian status siaran zero-downtime.",
+      role: "Technical Lead & Live Streaming Operator (3 Edisi)",
       responsibility:
-        "Mengelola infrastruktur multimedia, alur presentasi hybrid, siaran sesi pleno dan paralel, sinkronisasi rundown, serta integrasi tata suara dan visual.",
+        "Mengarahkan tim teknis pada tiga edisi konferensi untuk mengelola infrastruktur multimedia, alur presentasi hybrid, dan siaran langsung sesi pleno maupun paralel dengan status zero-downtime.",
       challenge:
-        "Memastikan kelancaran sesi dan stabilitas bandwidth bagi peserta luring maupun daring.",
+        "Menyinkronkan rundown bersama panitia, mengintegrasikan tata suara dan visual (proyektor/videotron), serta menjaga stabilitas bandwidth bagi peserta luring dan daring.",
       approach:
-        "Koordinasi teknis lintas tim, persiapan multimedia, integrasi audiovisual, dan pemantauan siaran.",
+        "Koordinasi teknis lintas tim, sinkronisasi rundown presisi, integrasi AV menyeluruh, dan pemantauan stabilitas bandwidth secara berkelanjutan.",
     },
     {
       id: "comnetsat",
       badgeTitle: "IEEE COMNETSAT 2024",
-      badgeSubtitle: "Konferensi internasional",
+      badgeSubtitle: "Konferensi Internasional",
       meta: "November 2024 · Mataram, Lombok",
       title: "IEEE COMNETSAT 2024",
       summary:
-        "Technical & Live Streaming Operator. Menyelaraskan tim audiovisual dan live streaming serta mengonfigurasi LAN/WLAN dan bandwidth.",
+        "Technical & Live Streaming Operator (Staf Divisi Event). Menyelaraskan tim audiovisual, live streaming, dan konfigurasi LAN/WLAN.",
       role: "Technical & Live Streaming Operator · Staf Divisi Event",
       responsibility:
-        "Menyelaraskan kerja tim audiovisual dan live streaming serta mengonfigurasi LAN/WLAN dan manajemen bandwidth.",
+        "Menyelaraskan kerja tim audiovisual dan live streaming selama konferensi berlangsung serta mengonfigurasi jaringan LAN/WLAN beserta manajemen bandwidth.",
       challenge:
-        "Menjaga kestabilan koneksi dan mendukung operasional konferensi.",
+        "Menjaga kestabilan koneksi jaringan dan sinkronisasi tim audiovisual pada acara konferensi internasional.",
       approach:
-        "Koordinasi audiovisual dan konfigurasi jaringan sesuai kebutuhan kegiatan.",
+        "Konfigurasi jaringan LAN/WLAN terdedikasi, pengaturan manajemen bandwidth, dan koordinasi intensif tim AV–streaming.",
     },
     {
       id: "launch",
-      badgeTitle: "GRAND LAUNCHING",
-      badgeSubtitle: "Institutional event · Backstage",
-      meta: "Oktober 2024 · Tel-U Purwokerto",
-      title: "Grand Launching Tel-U",
+      badgeTitle: "GRAND LAUNCHING TEL-U",
+      badgeSubtitle: "Acara Institusi · Zero-Downtime",
+      meta: "Oktober 2024 · Telkom University Purwokerto",
+      title: "Grand Launching Telkom University Purwokerto",
       summary:
-        "Tim Backstage Divisi Acara. Menjalankan dukungan siaran, integrasi audio dan videotron serta gladi bersih bersama tim dan vendor.",
-      role: "Tim Backstage",
+        "Tim Backstage (Divisi Acara). Mengeksekusi siaran langsung institusi, integrasi audio–videotron, dan gladi bersih hingga zero-downtime.",
+      role: "Tim Backstage (Divisi Acara)",
       responsibility:
-        "Mendukung siaran langsung, integrasi audio dengan videotron, serta pelaksanaan gladi bersih bersama tim produksi dan vendor.",
+        "Mengeksekusi siaran langsung berskala institusi dengan integrasi sistem audio dan videotron serta memandu gladi bersih (dry run) bersama tim produksi dan vendor.",
       challenge:
-        "Memastikan sistem dan koordinasi siap sebelum acara institusi berlangsung.",
+        "Memastikan seluruh sistem siaran, audio, dan videotron berjalan selaras tanpa gangguan pada acara peresmian institusi.",
       approach:
-        "Dry run, pengecekan integrasi audiovisual, dan koordinasi dengan tim produksi/vendor.",
+        "Pelaksanaan dry run menyeluruh bersama tim produksi dan vendor hingga tercapai performa zero-downtime.",
     },
     {
       id: "esports",
       badgeTitle: "ESPORTS BROADCAST",
-      badgeSubtitle: "Competition & operations",
-      meta: "2022 — 2025 · UKM Esports",
-      title: "Turnamen Esports",
+      badgeSubtitle: "UKM Esports · Nasional",
+      meta: "2022 — 2025 · Telkom University Purwokerto",
+      title: "Turnamen Esports & Organisasi",
       summary:
-        "Terlibat dalam penyelenggaraan turnamen tingkat universitas hingga nasional, operasional siaran kompetisi, dan pengelolaan kegiatan UKM.",
+        "Wakil Ketua & Staf EO UKM Esports Tel-U. Menyelenggarakan turnamen universitas hingga nasional serta operasional siaran kompetisi.",
       role: "Wakil Ketua (2024–2025) · Staf Event Organizer (2022–2024)",
       responsibility:
-        "Mendukung program kerja, turnamen universitas hingga nasional, dan operasional siaran kompetisi.",
-      challenge: "Mengelola kegiatan dan kebutuhan operasional kompetisi.",
+        "Menggerakkan divisi internal dan program kerja tahunan UKM, serta menyelenggarakan turnamen esports tingkat universitas hingga nasional termasuk operasional siaran kompetisi.",
+      challenge:
+        "Mengelola dinamika kompetisi multi-tim sekaligus menjaga kualitas operasional siaran langsung pertandingan.",
       approach:
-        "Koordinasi internal, penyelenggaraan acara, serta dukungan teknis siaran.",
+        "Koordinasi divisi internal, manajemen turnamen terstruktur, dan dukungan teknis siaran kompetisi.",
     },
     {
       id: "iot",
       badgeTitle: "CAPSTONE DESIGN · IoT",
-      badgeSubtitle: "ESP32 · Computer Vision",
-      meta: "2026 · Ketua Tim",
-      title: "Sistem Pemilah Sampah Otomatis",
+      badgeSubtitle: "ESP32 · YOLO · MQTT",
+      meta: "2026 · Ketua Tim · Telkom University Purwokerto",
+      title: "Sistem Pemilah Sampah Otomatis Berbasis IoT",
       summary:
-        "Purwarupa ESP32 dan kamera dengan YOLO, sensor ultrasonik, servo, MQTT, serta aplikasi pemantauan seluler.",
-      role: "Ketua Tim Pengembangan",
+        "Purwarupa ESP32 + kamera YOLO (plastik, kertas, kaleng), sensor ultrasonik, servo, komunikasi MQTT, dan aplikasi seluler real-time.",
+      role: "Ketua Tim – Capstone Design",
       responsibility:
-        "Merancang dan menguji purwarupa berbasis ESP32 dan kamera dengan YOLO untuk klasifikasi plastik, kertas, dan kaleng; mengintegrasikan sensor ultrasonik, servo, MQTT, dan pemantauan aplikasi seluler.",
+        "Memimpin perancangan, pengembangan, dan pengujian purwarupa pemilah sampah otomatis berbasis ESP32 dan kamera dengan model computer vision YOLO untuk mengklasifikasikan plastik, kertas, dan kaleng.",
       challenge:
-        "Mengintegrasikan deteksi visual, mekanisme pemilahan, dan pemantauan status ke dalam alur sistem.",
+        "Mengintegrasikan 3 komponen utama (sensor ultrasonik, aktuator servo pemisah, protokol MQTT) dengan pemantauan status dan hasil pemilahan secara real-time di aplikasi seluler.",
       approach:
-        "Integrasi komponen, pengujian prototipe, komunikasi MQTT, dan pemantauan status perangkat.",
+        "Pengembangan modular perangkat keras–lunak, kalibrasi deteksi YOLO & servo, serta integrasi komunikasi MQTT ke aplikasi pemantauan seluler.",
     },
   ],
   organizations: [
     {
       id: "org-esports-wk",
       date: "2024 — 2025",
-      organization: "UKM Esports Telkom University",
+      organization: "UKM Esports — Telkom University Purwokerto",
       role: "Wakil Ketua",
       description:
-        "Menggerakkan divisi internal, menjalankan program kerja tahunan, serta mendukung turnamen universitas hingga nasional dan operasional siaran kompetisi.",
+        "Menggerakkan divisi internal serta pelaksanaan program kerja tahunan UKM, dan menyelenggarakan turnamen esports tingkat universitas hingga nasional termasuk operasional siaran kompetisi.",
     },
     {
       id: "org-esports-eo",
       date: "2022 — 2024",
-      organization: "UKM Esports Telkom University",
+      organization: "UKM Esports — Telkom University Purwokerto",
       role: "Staf Event Organizer",
       description:
-        "Terlibat dalam penyelenggaraan turnamen esports dan operasional siaran kompetisi.",
+        "Berpartisipasi dalam penyelenggaraan turnamen esports dan operasional siaran kompetisi.",
     },
     {
       id: "org-pkkmb",
       date: "2023 · 2024 — 2025",
-      organization: "PKKMB Telkom University",
-      role: "Staf Logistik → Koordinator Logistik",
+      organization: "PKKMB — Telkom University Purwokerto",
+      role: "Staf Divisi Logistik (2023) → Koordinator Divisi Logistik (2024–2025)",
       description:
-        "Melakukan pendataan perlengkapan, inventaris, vendor, arus barang, pemetaan zona kegiatan, simulasi pergerakan, dan mitigasi risiko.",
+        "Pada 2023 mendata kebutuhan serta memeriksa & menyimpan inventaris. Pada 2024–2025 melakukan audit kebutuhan, negosiasi vendor, pengawasan arus perlengkapan, pemetaan zona kegiatan, simulasi pergerakan, serta penyusunan mitigasi risiko.",
     },
     {
       id: "org-satria",
       date: "2023 — 2025",
-      organization: "Satria Muda Tel-U",
-      role: "Staf PDD",
+      organization: "Satria Muda — Telkom University Purwokerto",
+      role: "Staf Divisi PDD",
       description:
-        "Mendokumentasikan kegiatan melalui fotografi serta memastikan perlengkapan dan peralatan pendukung berfungsi dengan baik.",
+        "Mengabadikan momen kegiatan melalui fotografi serta memastikan perlengkapan dan peralatan pendukung berfungsi dengan baik.",
     },
     {
       id: "org-pemira",
       date: "2022 — 2023",
-      organization: "PEMIRA Telkom University",
-      role: "Staf IT Team (2022) · Staf Biro Kominfo (2023)",
+      organization: "PEMIRA — Telkom University Purwokerto",
+      role: "Staf Divisi IT Team (2022) · Staf Biro Kominfo (2023)",
       description:
-        "Mengelola dukungan teknis sistem pemungutan suara, jaringan, bantuan pengguna, publikasi informasi, media sosial dan siaran debat.",
+        "Menyiapkan dan mengelola sistem pemungutan suara elektronik serta memelihara jaringan (2022). Mempublikasikan jadwal, sosialisasi kandidat, mengelola media sosial, dan mengatur teknis penyiaran langsung debat (2023).",
     },
   ],
   capstone: {
-    eyebrow: "Proyek teknis",
-    title: "Sistem Pemilah Sampah\nOtomatis Berbasis IoT.",
-    subtitle: "Capstone Design · 2026 · Ketua Tim · Telkom University Purwokerto",
+    eyebrow: "Pengalaman proyek · Capstone Design",
+    title: "Sistem Pengklasifikasi & Pemisah\nSampah Anorganik Otomatis IoT.",
+    subtitle: "2026 · Ketua Tim · Telkom University Purwokerto",
     objective:
-      "Merancang, mengembangkan, dan menguji purwarupa pemilah sampah anorganik otomatis dengan kamera dan computer vision untuk mengenali plastik, kertas, dan kaleng, kemudian mengarahkan pemilahan menggunakan aktuator.",
+      "Memimpin perancangan, pengembangan, dan pengujian purwarupa sistem pemilah sampah otomatis berbasis mikrokontroler ESP32 dan kamera dengan model computer vision YOLO untuk mengklasifikasikan 3 jenis sampah (plastik, kertas, dan kaleng), terintegrasi dengan aplikasi pemantauan seluler secara real-time.",
     components: [
       "ESP32",
       "Kamera",
-      "YOLO",
+      "YOLO Computer Vision",
       "Sensor Ultrasonik",
-      "Servo",
-      "MQTT",
+      "Aktuator Servo",
+      "Protokol MQTT",
       "Aplikasi Seluler",
     ],
     steps: [
-      { title: "1. Deteksi", description: "kamera mengambil citra sampah" },
       {
-        title: "2. Klasifikasi",
-        description: "model YOLO mengidentifikasi kategori",
+        title: "1. Deteksi Visual",
+        description: "kamera mengambil citra sampah anorganik",
+      },
+      {
+        title: "2. Klasifikasi YOLO",
+        description: "model computer vision mengenali plastik, kertas, atau kaleng",
       },
       {
         title: "3. Pengukuran",
-        description: "sensor ultrasonik mendukung pemantauan",
+        description: "sensor ultrasonik mendeteksi keberadaan & kapasitas",
       },
       {
-        title: "4. Pemilahan",
-        description: "servo mengarahkan mekanisme pemisah",
+        title: "4. Pemilahan Otomatis",
+        description: "aktuator servo mengarahkan sampah ke kompartemen sesuai kelas",
       },
       {
-        title: "5. Pemantauan",
-        description: "data/status dikirim melalui MQTT ke aplikasi",
+        title: "5. Pemantauan Real-Time",
+        description: "status perangkat & hasil pemilahan dikirim via MQTT ke aplikasi seluler",
       },
     ],
   },
@@ -322,8 +331,8 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       id: "edu-telu",
       period: "2022 — 2026",
       institution: "Telkom University Purwokerto",
-      program: "Sarjana Teknik (S.T.) — Teknik Telekomunikasi",
-      gpa: "IPK 3,56 / 4,00",
+      program: "Sarjana Teknik (S.T.), Teknik Telekomunikasi",
+      gpa: "IPK: 3.56 / 4.00",
       mapUrl:
         "https://www.google.com/maps/search/?api=1&query=Telkom+University+Purwokerto",
       mapLabel: "Lihat lokasi kampus di Google Maps ↗",
@@ -344,28 +353,30 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       icon: "E",
       title: "EPrT — English Proficiency Test",
       subtitle:
-        "Telkom University Language Center · Skor 403 · Berlaku hingga 17 Juni 2028",
-      meta: "Skor 403 · Berlaku hingga 17 Juni 2028",
+        "Telkom University Language Center · Skor 403 (berlaku s.d. 17 Juni 2028)",
+      meta: "Skor 403 · Berlaku s.d. 17 Juni 2028",
       detail:
-        "Tes kemampuan bahasa Inggris yang diselenggarakan Telkom University Language Center.",
+        "Sertifikat kemampuan bahasa Inggris resmi yang diselenggarakan oleh Telkom University Language Center dengan skor 403.",
     },
     {
       id: "cert-internship",
       icon: "IN",
       title: "Sertifikat Student Internship",
-      subtitle: "Advance Learning & Pusat Bahasa · Telkom University Purwokerto",
-      meta: "Magang · Dukungan multimedia dan e-learning",
+      subtitle:
+        "Advance Learning & Pusat Bahasa — Telkom University Purwokerto",
+      meta: "2023–2026 · Multimedia & E-Learning Support",
       detail:
-        "Pengalaman magang pada Advance Learning & Pusat Bahasa, Telkom University Purwokerto.",
+        "Sertifikat magang resmi pada unit Advance Learning & Pusat Bahasa, Telkom University Purwokerto dalam mendukung sistem e-learning, perangkat audiovisual, encoding, dan live streaming.",
     },
     {
       id: "cert-aslab",
       icon: "LAB",
       title: "Sertifikat Asisten Laboratorium E-Learning",
-      subtitle: "Telkom University Purwokerto · Semester Ganjil & Genap 2024/2025",
-      meta: "Telkom University Purwokerto · 2024/2025",
+      subtitle:
+        "Telkom University Purwokerto · Semester Ganjil & Genap 2024/2025",
+      meta: "2 Semester Akademik · 2024/2025",
       detail:
-        "Penugasan sebagai asisten laboratorium pada semester ganjil dan genap, termasuk dukungan fasilitas, perangkat, dan kegiatan pembelajaran.",
+        "Penugasan resmi sebagai Asisten Laboratorium E-Learning pada Semester Ganjil & Genap 2024/2025 dalam kesiapan perangkat keras/lunak multimedia dan pendampingan praktikum.",
     },
     {
       id: "cert-ops",
@@ -374,33 +385,24 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       subtitle: "Telkom Orientation Days 2025",
       meta: "Telkom Orientation Days 2025",
       detail:
-        "Peran koordinasi logistik dan operasional pada Telkom Orientation Days, termasuk pengelolaan kebutuhan perlengkapan dan alur kerja tim.",
+        "Penugasan sebagai Coordinator Logistics and Operations pada kegiatan Telkom Orientation Days 2025.",
     },
     {
       id: "cert-st",
       icon: "ST",
-      title: "Surat Tugas Resmi 2024–2025",
-      subtitle: "FLS2N 2024, Visi Misi Tel-U, tim FOH CALMS/CECOND/CeLVI",
-      meta: "Penugasan institusional",
-      detail:
-        "Kumpulan penugasan yang tercantum pada CV, termasuk FLS2N 2024, Visi Misi Tel-U, dan tim FOH CALMS/CECOND/CeLVI.",
-    },
-    {
-      id: "cert-ls",
-      icon: "LS",
-      title: "Penugasan Live Stream & Workshop",
+      title: "Surat Tugas Resmi (2024–2025)",
       subtitle:
-        "CENTIVE 2024, Workshop Akreditasi LAM INFOKOM, Workshop Kampus Ramah Disabilitas, Central Java Student Leader Summit 2025",
-      meta: "Siaran langsung · Workshop · Dukungan teknis",
+        "FLS2N 2024, Visi Misi Tel-U, Tim FOH CALMS/CECOND/CeLVI, Divisi Live Stream CENTIVE 2024, Operator Workshop Akreditasi LAM INFOKOM, Workshop Kampus Ramah Disabilitas & Central Java Student Leader Summit 2025",
+      meta: "Penugasan Institusional & Live Event 2024–2025",
       detail:
-        "Keterlibatan pada CENTIVE 2024, Workshop Akreditasi LAM INFOKOM, Workshop Kampus Ramah Disabilitas, dan Central Java Student Leader Summit 2025.",
+        "Kumpulan surat tugas resmi tahun 2024–2025 meliputi: FLS2N 2024, Visi Misi Tel-U, Tim FOH CALMS/CECOND/CeLVI, Divisi Live Stream CENTIVE 2024, Operator Workshop Akreditasi LAM INFOKOM, Workshop Kampus Ramah Disabilitas, dan Central Java Student Leader Summit 2025.",
     },
   ],
   gallery: [
     {
       id: "gal-1",
       caption: "Profil · Muhammad Yusuf Habibi",
-      alt: "Foto utama Yusuf",
+      alt: "Foto utama Muhammad Yusuf Habibi",
       imageUrl: "/images/yusuf-hero.jpg",
     },
     {
@@ -430,7 +432,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     {
       id: "link-email",
       title: "Email",
-      subtitle: "Kontak profesional",
+      subtitle: "yusufhabibi99199@gmail.com",
       url: "mailto:yusufhabibi99199@gmail.com",
       buttonLabel: "Kirim email ↗",
     },
@@ -453,14 +455,13 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     eyebrow: "Mari terhubung",
     title: "Siap terlibat dalam\nproyek berikutnya.",
     intro:
-      "Terbuka untuk kesempatan di bidang produksi siaran, live production, event technical, multimedia audiovisual, kolaborasi, dan proyek teknologi.",
+      "Terbuka untuk kesempatan di bidang broadcasting, television production, live streaming, production house, event production, dan proyek teknologi lainnya.",
     email: "yusufhabibi99199@gmail.com",
     whatsappUrl: "https://wa.me/6282277706242",
-    whatsappLabel: "Hubungi melalui WhatsApp ↗",
+    whatsappLabel: "+62 822-7770-6242 ↗",
     linkedinUrl: "https://www.linkedin.com/",
     linkedinLabel: "Profil profesional ↗",
     instagramUrl: "https://www.instagram.com/",
     instagramLabel: "Galeri & aktivitas ↗",
   },
 };
-

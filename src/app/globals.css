@@ -559,8 +559,8 @@ section {
 }
 
 .contact-icon {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 9px;
   display: inline-grid;
   place-items: center;
@@ -583,10 +583,34 @@ section {
   display: flex;
   flex-direction: row;
   align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  border-radius: 14px;
   gap: 0;
-  font-size: 0.84rem;
-  line-height: 1.32;
-  padding: 8px 14px 8px 8px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  padding: 10px 12px;
+}
+
+.contact-link-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.contact-link-label {
+  display: block;
+  font-size: 0.72rem;
+  opacity: 0.82;
+}
+
+.contact-link strong {
+  display: block;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .contact-link strong {
@@ -780,16 +804,16 @@ section {
 
 .contact-unified-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 28px;
-  align-items: start;
+  align-items: center;
 }
 
 .contact-buttons-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .contact-form-grid {

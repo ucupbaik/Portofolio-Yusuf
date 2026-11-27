@@ -977,12 +977,14 @@ export default function PortfolioClient({
                       whileHover={{ y: -2 }}
                       className="btn btn-primary contact-link"
                       href={`mailto:${data.contact.email}`}
+                      title={data.contact.email}
                     >
                       <span className="contact-icon">
                         <FontAwesomeIcon icon={UI_ICONS.email} />
                       </span>
-                      <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
-                        Surel<strong>{data.contact.email}</strong>
+                      <span className="contact-link-text">
+                        <span className="contact-link-label">Surel</span>
+                        <strong>{data.contact.email}</strong>
                       </span>
                     </motion.a>
                     <motion.a
@@ -995,8 +997,9 @@ export default function PortfolioClient({
                       <span className="contact-icon">
                         <FontAwesomeIcon icon={UI_ICONS.whatsapp} />
                       </span>
-                      <span>
-                        WhatsApp<strong>{data.contact.whatsappLabel}</strong>
+                      <span className="contact-link-text">
+                        <span className="contact-link-label">WhatsApp</span>
+                        <strong>{data.contact.whatsappLabel}</strong>
                       </span>
                     </motion.a>
                     <motion.a
@@ -1009,8 +1012,9 @@ export default function PortfolioClient({
                       <span className="contact-icon">
                         <FontAwesomeIcon icon={UI_ICONS.linkedin} />
                       </span>
-                      <span>
-                        LinkedIn<strong>{data.contact.linkedinLabel}</strong>
+                      <span className="contact-link-text">
+                        <span className="contact-link-label">LinkedIn</span>
+                        <strong>{data.contact.linkedinLabel}</strong>
                       </span>
                     </motion.a>
                     <motion.a
@@ -1023,8 +1027,9 @@ export default function PortfolioClient({
                       <span className="contact-icon">
                         <FontAwesomeIcon icon={UI_ICONS.instagram} />
                       </span>
-                      <span>
-                        Instagram<strong>{data.contact.instagramLabel}</strong>
+                      <span className="contact-link-text">
+                        <span className="contact-link-label">Instagram</span>
+                        <strong>{data.contact.instagramLabel}</strong>
                       </span>
                     </motion.a>
                   </div>

@@ -51,7 +51,7 @@ async function compressImageToDataUrl(file: File): Promise<string> {
       const img = new Image();
       img.onerror = () => reject(new Error("Format gambar tidak didukung."));
       img.onload = () => {
-        const maxDim = 1280;
+        const maxDim = 900;
         let { width, height } = img;
         if (width > maxDim || height > maxDim) {
           const ratio = Math.min(maxDim / width, maxDim / height);
@@ -67,13 +67,13 @@ async function compressImageToDataUrl(file: File): Promise<string> {
           return;
         }
         ctx.drawImage(img, 0, 0, width, height);
-        const isTransparentType =
-          file.type === "image/png" || file.type === "image/webp";
-        resolve(
-          isTransparentType
-            ? canvas.toDataURL("image/png")
-            : canvas.toDataURL("image/jpeg", 0.82)
-        );
+        // Gunakan WebP (mendukung transparansi & jauh lebih ringan untuk Vercel 4.5MB limit)
+        const webpUrl = canvas.toDataURL("image/webp", 0.78);
+        if (webpUrl.startsWith("data:image/webp")) {
+          resolve(webpUrl);
+          return;
+        }
+        resolve(canvas.toDataURL("image/jpeg", 0.78));
       };
       img.src = String(reader.result);
     };
@@ -123,12 +123,34 @@ export default function CmsDashboard({
     setStatusMsg("");
     setErrorMsg("");
     try {
+      const payload = JSON.stringify({ data: draft });
+      const sizeMb = new Blob([payload]).size / (1024 * 1024);
+      if (sizeMb > 4.2) {
+        setErrorMsg(
+          `Total ukuran data (${sizeMb.toFixed(1)} MB) melebihi batas upload Vercel (4.5 MB). Gunakan URL gambar eksternal atau kurangi jumlah foto upload langsung.`
+        );
+        return;
+      }
+
       const res = await fetch("/api/portfolio", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data: draft }),
+        body: payload,
       });
-      const json = await res.json();
+
+      const rawText = await res.text();
+      let json: { error?: string; storage?: string } = {};
+      try {
+        json = JSON.parse(rawText);
+      } catch {
+        setErrorMsg(
+          res.status === 413
+            ? "Ukuran gambar terlalu besar untuk sekali simpan di Vercel (maksimal 4.5 MB)."
+            : `Gagal menyimpan (HTTP ${res.status}).`
+        );
+        return;
+      }
+
       if (!res.ok) {
         setErrorMsg(json.error || "Gagal menyimpan perubahan.");
         return;
@@ -899,12 +921,29 @@ export default function CmsDashboard({
                       style={{ marginTop: 8 }}
                       onChange={(e) =>
                         handleImageUpload(e, (url) => {
-                          const next = [...draft.projects];
-                          next[idx] = { ...proj, imageUrl: url };
-                          setDraft({ ...draft, projects: next });
+                          setDraft((prev) => {
+                            const next = [...prev.projects];
+                            next[idx] = { ...next[idx], imageUrl: url };
+                            return { ...prev, projects: next };
+                          });
                         })
                       }
                     />
+                    {proj.imageUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={proj.imageUrl}
+                        alt={proj.title}
+                        style={{
+                          marginTop: 8,
+                          width: 140,
+                          height: 88,
+                          objectFit: "cover",
+                          borderRadius: 10,
+                          border: "1px solid var(--line)",
+                        }}
+                      />
+                    )}
                   </div>
                   <button
                     type="button"

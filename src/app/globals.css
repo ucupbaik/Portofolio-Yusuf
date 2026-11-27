@@ -701,9 +701,11 @@ section {
 
 .auto-slider-track {
   display: flex;
+  flex-wrap: nowrap;
   gap: 18px;
   width: max-content;
-  animation: auto-scroll-left 28s linear infinite;
+  will-change: transform;
+  animation: auto-scroll-left 26s linear infinite;
 }
 
 .auto-slider-track:hover {
@@ -1447,7 +1449,7 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.auto-slider-track),
   *:before,
   *:after {
     animation: none !important;

@@ -407,7 +407,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: "gal-2",
-      caption: "Dokumentasi acara dapat ditambahkan melalui CMS.",
+      caption: "Dokumentasi acara.",
       alt: "Dokumentasi acara",
     },
     {
@@ -426,19 +426,19 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       id: "link-cv",
       title: "CV",
       subtitle: "Curriculum Vitae",
-      placeholderText: "Dokumen dapat diunggah pada CMS",
+      placeholderText: "Dokumen belum diunggah",
     },
     {
       id: "link-showreel",
       title: "Showreel & Dokumentasi",
       subtitle: "Portofolio Produksi & Live Event",
-      placeholderText: "Tautan video / drive dapat ditambahkan di CMS",
+      placeholderText: "Tautan belum ditambahkan",
     },
     {
       id: "link-capstone",
       title: "Capstone Design IoT",
       subtitle: "Dokumentasi Teknis & Purwarupa",
-      placeholderText: "Tautan repositori / laporan dapat ditambahkan di CMS",
+      placeholderText: "Tautan belum ditambahkan",
     },
   ],
   instagram: [

@@ -197,7 +197,7 @@ export default function PortfolioClient({
     await fetch("/api/auth/logout", { method: "POST" });
     setAuthenticated(false);
     setCmsOpen(false);
-    showToast("Berhasil keluar dari CMS.");
+    showToast("Berhasil keluar dari dashboard.");
   }
 
   async function handleContactSubmit(e: React.FormEvent) {
@@ -308,9 +308,9 @@ export default function PortfolioClient({
           <a
             className="brand"
             href="#home"
-            aria-label="YH, buka panel pengelola CMS"
+            aria-label="YH, buka panel pengelola"
             onClick={handleBrandClick}
-            title="Klik untuk masuk ke CMS"
+            title="Masuk ke Panel Pengelola"
           >
             YH<span className="dot">.</span>
           </a>
@@ -841,7 +841,7 @@ export default function PortfolioClient({
             <h2 className="section-title">Dokumentasi kegiatan.</h2>
             <p className="section-intro">
               Momen di balik layar, backstage, dan suasana produksi yang aku
-              bagikan lewat CMS.
+              bagikan.
             </p>
             <div className="gallery-grid" id="galleryGrid">
               {data.gallery.map((tile, idx) => (
@@ -1117,7 +1117,7 @@ export default function PortfolioClient({
               transition={{ duration: 0.25 }}
             >
               <div className="eyebrow">Area pengelola</div>
-              <h2 id="loginTitle">Masuk ke CMS</h2>
+              <h2 id="loginTitle">Masuk ke Dashboard</h2>
               <p>
                 Autentikasi diverifikasi oleh server. Masukkan kredensial admin
                 untuk mengelola konten dan melihat pesan masuk.
@@ -1147,7 +1147,7 @@ export default function PortfolioClient({
                   type="submit"
                   disabled={loginLoading}
                 >
-                  {loginLoading ? "Memverifikasi..." : "Masuk ke Dashboard CMS"}
+                  {loginLoading ? "Memverifikasi..." : "Masuk ke Dashboard"}
                 </button>
               </form>
               {loginError && <div className="login-error">{loginError}</div>}

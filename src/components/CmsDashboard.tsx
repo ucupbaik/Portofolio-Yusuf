@@ -168,7 +168,7 @@ export default function CmsDashboard({
     <section className="cms-dashboard" aria-label="Dashboard Pengelola CMS">
       <header className="cms-head">
         <div>
-          <span className="eyebrow">CMS · Panel Pengelola Aktif</span>
+          <span className="eyebrow">Panel Pengelola Aktif</span>
           <h2>Dashboard Portofolio YH</h2>
           <p>
             Edit konten portofolio dan simpan langsung ke database. Perubahan

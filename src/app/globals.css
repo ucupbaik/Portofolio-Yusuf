@@ -75,8 +75,8 @@ section {
 }
 
 .section-title {
-  font-size: clamp(2rem, 4vw, 3.65rem);
-  line-height: 1.07;
+  font-size: clamp(1.85rem, 3.6vw, 3.2rem);
+  line-height: 1.09;
   letter-spacing: -0.04em;
   margin: 12px 0 18px;
   font-weight: 700;
@@ -86,19 +86,30 @@ section {
   color: var(--muted);
   max-width: 730px;
   margin-bottom: 34px;
+  font-size: 1rem;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 18px;
+  gap: 9px;
+  padding: 12px 18px;
   border-radius: 999px;
   border: 1px solid var(--line);
   transition: transform 0.25s, background 0.25s, border-color 0.25s;
   color: var(--text);
   background: transparent;
+  font-size: 0.94rem;
+}
+
+.btn svg,
+.map-link svg,
+.menu-toggle svg,
+.close svg {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
 }
 
 .btn:hover {
@@ -224,10 +235,10 @@ section {
 }
 
 .hero h1 {
-  font-size: clamp(3.2rem, 7.6vw, 7.2rem);
-  line-height: 0.93;
-  letter-spacing: -0.075em;
-  margin: 25px 0 20px;
+  font-size: clamp(2.8rem, 6.8vw, 6.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+  margin: 22px 0 18px;
   font-weight: 800;
 }
 
@@ -239,7 +250,7 @@ section {
 .hero-copy {
   max-width: 630px;
   color: #b6bdc5;
-  font-size: 1.07rem;
+  font-size: 1.03rem;
 }
 
 .hero-meta {
@@ -482,13 +493,13 @@ section {
 .chip {
   border: 1px solid #323842;
   border-radius: 999px;
-  padding: 8px 12px;
+  padding: 7px 13px 7px 8px;
   color: #c9cdd3;
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   background: #151920;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   transition: transform 0.24s, border-color 0.24s, background 0.24s;
 }
 
@@ -501,18 +512,20 @@ section {
 .chip-icon {
   display: inline-grid;
   place-items: center;
-  min-width: 1.35em;
-  height: 1.35em;
-  border-radius: 5px;
-  background: rgba(255, 127, 0, 0.12);
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255, 127, 0, 0.14);
   color: var(--orange);
-  font-size: 0.62em;
+  font-size: 0.76rem;
   line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  padding: 0 0.22em;
   flex: 0 0 auto;
   transition: transform 0.22s, background 0.22s;
+}
+
+.chip-icon svg {
+  width: 12px;
+  height: 12px;
 }
 
 .chip:hover .chip-icon {
@@ -540,20 +553,30 @@ section {
   color: var(--cyan);
 }
 
+.map-link .contact-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
 .contact-icon {
-  width: 1.65em;
-  height: 1.65em;
-  border-radius: 0.42em;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   display: inline-grid;
   place-items: center;
   background: #202630;
   color: #e8edf4;
   font-weight: 900;
-  font-size: 1em;
-  margin: 0 0.45em 0 0;
+  font-size: 1rem;
+  margin: 0 12px 0 0;
   border: 1px solid #343c46;
   flex: 0 0 auto;
   transition: transform 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.contact-icon svg {
+  width: 16px;
+  height: 16px;
 }
 
 .contact-link {
@@ -561,8 +584,9 @@ section {
   flex-direction: row;
   align-items: center;
   gap: 0;
-  font-size: 1rem;
-  line-height: 1.45;
+  font-size: 0.92rem;
+  line-height: 1.38;
+  padding: 10px 16px 10px 10px;
 }
 
 .contact-link strong {
@@ -644,6 +668,28 @@ section {
   background: rgba(255, 127, 0, 0.12);
   color: var(--orange);
   font-weight: 900;
+  font-size: 1.1rem;
+}
+
+.cert-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.link-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-grid;
+  place-items: center;
+  background: rgba(255, 127, 0, 0.12);
+  color: var(--orange);
+  flex: 0 0 auto;
+}
+
+.link-icon-badge svg {
+  width: 15px;
+  height: 15px;
 }
 
 .links-grid {
@@ -725,9 +771,9 @@ section {
 }
 
 .contact-box h2 {
-  font-size: clamp(2.2rem, 5vw, 4.2rem);
-  letter-spacing: -0.055em;
-  line-height: 1.04;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  letter-spacing: -0.05em;
+  line-height: 1.06;
   margin: 12px 0;
   font-weight: 800;
 }

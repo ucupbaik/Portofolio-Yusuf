@@ -877,12 +877,7 @@ export default function PortfolioClient({
                       marginBottom: 4,
                     }}
                   >
-                    <span
-                      style={{
-                        color: "var(--orange)",
-                        fontSize: "1.05rem",
-                      }}
-                    >
+                    <span className="link-icon-badge">
                       <FontAwesomeIcon icon={getLinkIcon(lk.title)} />
                     </span>
                     <b>{lk.title}</b>

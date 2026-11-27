@@ -22,6 +22,7 @@ import {
   UI_ICONS,
 } from "@/lib/icons";
 import CmsDashboard from "./CmsDashboard";
+import { ImageAutoSlider } from "./ui/image-auto-slider";
 
 function cleanLabel(text: string): string {
   return text.replace(/\s*↗\s*$/g, "").trim();
@@ -856,38 +857,10 @@ export default function PortfolioClient({
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Galeri</div>
             <h2 className="section-title">Dokumentasi kegiatan.</h2>
-            <div className="gallery-grid" id="galleryGrid">
-              {data.gallery.map((tile, idx) => (
-                <motion.div
-                  key={tile.id}
-                  className="gallery-tile"
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ delay: idx * 0.06, duration: 0.45 }}
-                  whileHover={{ y: -4 }}
-                  onClick={() => openGalleryModal(tile)}
-                >
-                  {tile.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={tile.imageUrl} alt={tile.alt} loading="lazy" />
-                  ) : (
-                    <div
-                      style={{
-                        height: "100%",
-                        display: "grid",
-                        placeItems: "center",
-                        color: "#3f4752",
-                        fontSize: "2rem",
-                      }}
-                    >
-                      <FontAwesomeIcon icon={UI_ICONS.camera} />
-                    </div>
-                  )}
-                  <div className="tile-caption">{tile.caption}</div>
-                </motion.div>
-              ))}
-            </div>
+            <ImageAutoSlider
+              items={data.gallery}
+              onSelect={openGalleryModal}
+            />
           </motion.div>
         </section>
 

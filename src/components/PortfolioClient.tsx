@@ -438,7 +438,59 @@ export default function PortfolioClient({
               </div>
             </motion.div>
           </div>
-          <div className="scrollhint">Gulir untuk menjelajah</div>
+          <a
+            href="#tentang"
+            className="scrollhint-mouse"
+            aria-label="Gulir ke bagian Tentang"
+          >
+            <motion.svg
+              width="26"
+              height="42"
+              viewBox="0 0 26 42"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 0.9, y: 0 }}
+              transition={{ delay: 0.55, duration: 0.6 }}
+            >
+              <rect
+                x="1.5"
+                y="1.5"
+                width="23"
+                height="39"
+                rx="11.5"
+                stroke="rgba(244,243,239,0.45)"
+                strokeWidth="1.6"
+              />
+              <motion.rect
+                x="11.5"
+                y="8"
+                width="3"
+                height="7"
+                rx="1.5"
+                fill="#ff7f00"
+                animate={{
+                  y: [0, 10, 0],
+                  opacity: [1, 0.25, 1],
+                }}
+                transition={{
+                  duration: 1.7,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
+            </motion.svg>
+            <motion.span
+              className="scrollhint-chevron"
+              animate={{ y: [0, 4, 0], opacity: [0.35, 0.9, 0.35] }}
+              transition={{
+                duration: 1.7,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 0.15,
+              }}
+            />
+          </a>
         </section>
 
         {/* TENTANG */}

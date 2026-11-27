@@ -306,24 +306,30 @@ section {
   color: var(--muted);
 }
 
-.scrollhint {
+.scrollhint-mouse {
   position: absolute;
-  bottom: 20px;
-  left: 24px;
-  display: flex;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  color: #7c848e;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.25s ease;
 }
 
-.scrollhint:before {
-  content: "";
-  width: 36px;
-  height: 1px;
-  background: var(--orange);
+.scrollhint-mouse:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.scrollhint-chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 1.6px solid rgba(255, 127, 0, 0.85);
+  border-bottom: 1.6px solid rgba(255, 127, 0, 0.85);
+  transform: rotate(45deg);
 }
 
 .cards {
@@ -1307,7 +1313,7 @@ section {
     width: min(86%, 370px);
     margin: 24px auto 20px;
   }
-  .scrollhint {
+  .scrollhint-mouse {
     display: none;
   }
   .cards,

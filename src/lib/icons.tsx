@@ -22,6 +22,7 @@ import {
   faFlask,
   faGears,
   faGlobe,
+  faGraduationCap,
   faHandshake,
   faHeadset,
   faLanguage,
@@ -35,6 +36,7 @@ import {
   faPaperPlane,
   faPeopleGroup,
   faPlug,
+  faSchool,
   faScrewdriverWrench,
   faServer,
   faShieldHalved,
@@ -149,5 +151,7 @@ export const UI_ICONS = {
   camera: faCamera,
   download: faDownload,
   info: faCircleInfo,
+  graduation: faGraduationCap,
+  school: faSchool,
 };
 

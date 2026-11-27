@@ -83,6 +83,7 @@ export interface EducationItem {
   gpa?: string;
   mapUrl: string;
   mapLabel: string;
+  logoUrl?: string;
 }
 
 export interface CertificateItem {

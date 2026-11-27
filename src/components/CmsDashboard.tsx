@@ -67,7 +67,13 @@ async function compressImageToDataUrl(file: File): Promise<string> {
           return;
         }
         ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL("image/jpeg", 0.82));
+        const isTransparentType =
+          file.type === "image/png" || file.type === "image/webp";
+        resolve(
+          isTransparentType
+            ? canvas.toDataURL("image/png")
+            : canvas.toDataURL("image/jpeg", 0.82)
+        );
       };
       img.src = String(reader.result);
     };
@@ -1500,6 +1506,31 @@ export default function CmsDashboard({
                         }}
                       />
                     </div>
+                  </div>
+                  <div className="cms-field">
+                    <label>Logo Siluet Institusi (URL atau Unggah PNG/JPG)</label>
+                    <input
+                      className="field-input"
+                      placeholder="https://... atau unggah file di bawah"
+                      value={edu.logoUrl || ""}
+                      onChange={(e) => {
+                        const next = [...draft.educations];
+                        next[idx] = { ...edu, logoUrl: e.target.value };
+                        setDraft({ ...draft, educations: next });
+                      }}
+                    />
+                    <input
+                      type="file"
+                      accept="image/*"
+                      style={{ marginTop: 8 }}
+                      onChange={(e) =>
+                        handleImageUpload(e, (url) => {
+                          const next = [...draft.educations];
+                          next[idx] = { ...edu, logoUrl: url };
+                          setDraft({ ...draft, educations: next });
+                        })
+                      }
+                    />
                   </div>
                 </div>
               ))}

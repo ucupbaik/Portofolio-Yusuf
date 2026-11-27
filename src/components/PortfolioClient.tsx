@@ -32,25 +32,36 @@ function resolveContactValue(
   url: string,
   fallback: string
 ): string {
-  const cleaned = cleanLabel(label);
+  // Bersihkan panah, query string (?...), atau URL yang mungkin ikut tersimpan di label
+  let cleaned = cleanLabel(label).split("?")[0].trim();
+  if (cleaned.includes("http://") || cleaned.includes("https://")) {
+    cleaned = cleaned.replace(/https?:\/\/[^\s]+/g, "").trim();
+  }
+
   const lower = cleaned.toLowerCase();
-  if (
+  const isGeneric =
     !cleaned ||
     lower === "hubungi melalui whatsapp" ||
     lower === "profil profesional" ||
-    lower === "galeri & aktivitas"
-  ) {
+    lower === "galeri & aktivitas";
+
+  if (isGeneric) {
     try {
-      if (url.includes("wa.me/")) {
-        const digits = url.split("wa.me/")[1]?.split("?")[0];
+      const cleanUrl = url.split("?")[0].split("#")[0];
+      if (cleanUrl.includes("wa.me/")) {
+        const digits = cleanUrl.split("wa.me/")[1]?.replace(/\/+$/, "");
         if (digits) return `+${digits}`;
       }
-      if (url.includes("instagram.com/")) {
-        const handle = url.split("instagram.com/")[1]?.replace(/\/+$/, "");
+      if (cleanUrl.includes("instagram.com/")) {
+        const handle = cleanUrl
+          .split("instagram.com/")[1]
+          ?.replace(/\/+$/, "");
         if (handle) return `@${handle}`;
       }
-      if (url.includes("linkedin.com/in/")) {
-        const slug = url.split("linkedin.com/in/")[1]?.replace(/\/+$/, "");
+      if (cleanUrl.includes("linkedin.com/in/")) {
+        const slug = cleanUrl
+          .split("linkedin.com/in/")[1]
+          ?.replace(/\/+$/, "");
         if (slug) return `@${slug}`;
       }
     } catch {
@@ -58,6 +69,16 @@ function resolveContactValue(
     }
     return fallback;
   }
+
+  // Jika label sudah berupa username Instagram tanpa @ atau ada sisa path/query
+  if (url.includes("instagram.com/") && cleaned.includes("instagram.com")) {
+    const handle = cleaned
+      .split("instagram.com/")[1]
+      ?.split("?")[0]
+      ?.replace(/\/+$/, "");
+    if (handle) return `@${handle}`;
+  }
+
   return cleaned;
 }
 
@@ -375,7 +396,11 @@ export default function PortfolioClient({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.6 }}
               >
-                {data.hero.description}
+                {data.hero.description.startsWith(
+                  "Saya bergerak di bidang produksi siaran"
+                )
+                  ? "Halo! Aku aktif di dunia produksi siaran, live production, arahan teknis, dan multimedia audiovisual—ngebantu menghubungkan tim, perangkat, serta alur acara supaya setiap momen berjalan lancar."
+                  : data.hero.description}
               </motion.p>
               <motion.div
                 className="hero-meta"
@@ -490,11 +515,6 @@ export default function PortfolioClient({
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Kenalan yuk</div>
             <h2 className="section-title">Teknologi &amp; jalannya acara.</h2>
-            <p className="section-intro">
-              Lulusan Teknik Telekomunikasi yang aktif di produksi siaran,
-              acara, dan multimedia audiovisual skala nasional hingga
-              internasional.
-            </p>
             <div className="grid2">
               <motion.div
                 className="panel"
@@ -530,10 +550,6 @@ export default function PortfolioClient({
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Pengalaman kerja</div>
             <h2 className="section-title">Peran &amp; tanggung jawab.</h2>
-            <p className="section-intro">
-              Perjalanan kerja di bidang produksi siaran, acara, dan dukungan
-              multimedia.
-            </p>
             <div className="timeline">
               {data.experiences.map((exp, idx) => (
                 <motion.div
@@ -571,10 +587,6 @@ export default function PortfolioClient({
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Kemampuan</div>
             <h2 className="section-title">Keahlian teknis &amp; cara kerja.</h2>
-            <p className="section-intro">
-              Kompetensi dari produksi siaran, manajemen acara, dan proyek
-              teknis.
-            </p>
             <div className="grid2">
               {data.skillGroups.map((group, gIdx) => (
                 <motion.div
@@ -641,9 +653,6 @@ export default function PortfolioClient({
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Proyek &amp; acara terpilih</div>
             <h2 className="section-title">Karya &amp; keterlibatan.</h2>
-            <p className="section-intro">
-              Ringkasan keterlibatan dalam konferensi, acara, dan proyek teknis.
-            </p>
             <div className="cards">
               {data.projects.map((proj, idx) => (
                 <motion.article
@@ -692,9 +701,6 @@ export default function PortfolioClient({
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Organisasi &amp; kepanitiaan</div>
             <h2 className="section-title">Kepemimpinan &amp; kolaborasi.</h2>
-            <p className="section-intro">
-              Pengalaman koordinasi kegiatan, logistik, dan kerja lintas divisi.
-            </p>
             <div className="timeline">
               {data.organizations.map((org, idx) => (
                 <motion.div
@@ -733,52 +739,67 @@ export default function PortfolioClient({
             <div className="eyebrow">Pendidikan</div>
             <h2 className="section-title">Latar belakang akademik.</h2>
             <div className="grid2">
-              {data.educations.map((edu) => (
-                <motion.div
-                  key={edu.id}
-                  className="panel"
-                  role="button"
-                  tabIndex={0}
-                  style={{ cursor: "pointer" }}
-                  whileHover={{ y: -4 }}
-                  onClick={() => openEducationModal(edu)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      openEducationModal(edu);
-                    }
-                  }}
-                >
-                  <div className="timeline-date">{edu.period}</div>
-                  <h3>{edu.institution}</h3>
-                  <p>{edu.program}</p>
-                  {edu.gpa && (
-                    <p>
-                      <b>{edu.gpa}</b>
-                    </p>
-                  )}
-                  <a
-                    className="map-link"
-                    href={edu.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
+              {data.educations.map((edu) => {
+                const isSchool =
+                  edu.institution.toLowerCase().includes("smk") ||
+                  edu.institution.toLowerCase().includes("sma");
+                return (
+                  <motion.div
+                    key={edu.id}
+                    className="panel edu-card"
+                    role="button"
+                    tabIndex={0}
+                    style={{ cursor: "pointer" }}
+                    whileHover={{ y: -4 }}
+                    onClick={() => openEducationModal(edu)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openEducationModal(edu);
+                      }
+                    }}
                   >
-                    <span
-                      className="contact-icon"
-                      style={{
-                        width: 24,
-                        height: 24,
-                        margin: 0,
-                        borderRadius: 7,
-                      }}
+                    <div className="edu-silhouette" aria-hidden="true">
+                      {edu.logoUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={edu.logoUrl} alt={`Logo ${edu.institution}`} />
+                      ) : (
+                        <FontAwesomeIcon
+                          icon={isSchool ? UI_ICONS.school : UI_ICONS.graduation}
+                        />
+                      )}
+                    </div>
+                    <div className="timeline-date">{edu.period}</div>
+                    <h3>{edu.institution}</h3>
+                    <p>{edu.program}</p>
+                    {edu.gpa && (
+                      <p>
+                        <b>{edu.gpa}</b>
+                      </p>
+                    )}
+                    <a
+                      className="map-link"
+                      href={edu.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                     >
-                      <FontAwesomeIcon icon={UI_ICONS.location} />
-                    </span>{" "}
-                    {cleanLabel(edu.mapLabel)}
-                  </a>
-                </motion.div>
-              ))}
+                      <span
+                        className="contact-icon"
+                        style={{
+                          width: 24,
+                          height: 24,
+                          margin: 0,
+                          borderRadius: 7,
+                        }}
+                      >
+                        <FontAwesomeIcon icon={UI_ICONS.location} />
+                      </span>{" "}
+                      {cleanLabel(edu.mapLabel)}
+                    </a>
+                  </motion.div>
+                );
+              })}
             </div>
           </motion.div>
         </section>
@@ -788,10 +809,6 @@ export default function PortfolioClient({
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Sertifikat &amp; penugasan</div>
             <h2 className="section-title">Sertifikat &amp; surat tugas.</h2>
-            <p className="section-intro">
-              Kumpulan sertifikat dan surat tugas yang pernah aku pegang. Klik
-              kartu untuk lihat detailnya.
-            </p>
             <div className="cert-grid">
               {data.certificates.map((cert, idx) => (
                 <motion.div
@@ -839,10 +856,6 @@ export default function PortfolioClient({
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Galeri</div>
             <h2 className="section-title">Dokumentasi kegiatan.</h2>
-            <p className="section-intro">
-              Momen di balik layar, backstage, dan suasana produksi yang aku
-              bagikan.
-            </p>
             <div className="gallery-grid" id="galleryGrid">
               {data.gallery.map((tile, idx) => (
                 <motion.div
@@ -883,9 +896,6 @@ export default function PortfolioClient({
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Instagram Journal</div>
             <h2 className="section-title">Cerita yang aku bagikan.</h2>
-            <p className="section-intro">
-              Kumpulan postingan Instagram pilihan beserta tautan langsungnya.
-            </p>
             <div className="insta-grid">
               {data.instagram.map((ig) => (
                 <motion.article
@@ -943,15 +953,12 @@ export default function PortfolioClient({
               <div className="contact-unified-grid">
                 <div>
                   <div className="eyebrow">Yuk ngobrol</div>
-                  <h2 style={{ whiteSpace: "pre-line" }}>
+                  <h2 style={{ whiteSpace: "pre-line", marginBottom: 18 }}>
                     {data.contact.title ===
                     "Siap terlibat dalam\nproyek berikutnya."
                       ? "Siap gabung di\nproject berikutnya."
                       : data.contact.title}
                   </h2>
-                  <p className="section-intro" style={{ marginBottom: 0 }}>
-                    {data.contact.intro}
-                  </p>
                   <div className="contact-buttons-grid">
                     <motion.a
                       whileHover={{ y: -2 }}

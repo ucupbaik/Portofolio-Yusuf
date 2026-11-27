@@ -8,7 +8,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     headlineHighlight: "Yusuf Habibi.",
     headlineLine2: "",
     description:
-      "Halo! Aku lulusan Teknik Telekomunikasi yang aktif di dunia broadcasting, live production, dan event technical direction—senang menghubungkan tim, perangkat, dan alur acara biar setiap momen berjalan mulus.",
+      "Halo! Aku aktif di dunia produksi siaran, live production, arahan teknis, dan multimedia audiovisual—ngebantu menghubungkan tim, perangkat, serta alur acara supaya setiap momen berjalan lancar.",
     photoUrl: "/images/yusuf-hero.jpg",
     photoAlt:
       "Foto utama Muhammad Yusuf Habibi mengenakan rompi merah Telkom University di alam terbuka",

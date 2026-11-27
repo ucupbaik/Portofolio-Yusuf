@@ -254,9 +254,11 @@ export default function PortfolioClient({
       kicker: "Sertifikat & penugasan",
       subtitle: cert.title,
       meta: [cert.meta],
+      imageUrl: cert.imageUrl,
+      imageAlt: cert.title,
       sections: [{ heading: "Informasi", text: cert.detail }],
       linkUrl: cert.documentUrl,
-      linkLabel: "Lihat Dokumen Sertifikat ↗",
+      linkLabel: "Lihat Dokumen Sertifikat",
     });
   }
 
@@ -357,16 +359,24 @@ export default function PortfolioClient({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.12, duration: 0.5 }}
               >
-                {data.hero.eyebrow}
+                Purwokerto, Jawa Tengah · Teknik Telekomunikasi
               </motion.div>
               <motion.h1
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.65 }}
               >
-                {data.hero.headlineLine1}
-                <span>{data.hero.headlineHighlight}</span>
-                {data.hero.headlineLine2}
+                {data.hero.headlineLine1 === "Di balik layar,"
+                  ? "Muhammad"
+                  : data.hero.headlineLine1}
+                <span>
+                  {data.hero.headlineHighlight === "semua harus"
+                    ? "Yusuf Habibi."
+                    : data.hero.headlineHighlight}
+                </span>
+                {data.hero.headlineLine2 === "terhubung."
+                  ? ""
+                  : data.hero.headlineLine2}
               </motion.h1>
               <motion.p
                 className="hero-copy"
@@ -386,24 +396,6 @@ export default function PortfolioClient({
                   whileHover={{ y: -3, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="btn btn-primary"
-                  href="#proyek"
-                >
-                  <FontAwesomeIcon icon={UI_ICONS.video} />
-                  Lihat proyek terpilih
-                </motion.a>
-                <motion.a
-                  whileHover={{ y: -3, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="btn"
-                  href="#kontak"
-                >
-                  <FontAwesomeIcon icon={UI_ICONS.email} />
-                  Hubungi saya
-                </motion.a>
-                <motion.a
-                  whileHover={{ y: -3, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="btn"
                   href={
                     data.links?.find(
                       (l) => l.title.toLowerCase().includes("cv") && l.url
@@ -415,6 +407,15 @@ export default function PortfolioClient({
                 >
                   <FontAwesomeIcon icon={UI_ICONS.download} />
                   Download CV
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="btn"
+                  href="#kontak"
+                >
+                  <FontAwesomeIcon icon={UI_ICONS.email} />
+                  Hubungi saya
                 </motion.a>
               </motion.div>
             </motion.div>
@@ -497,10 +498,12 @@ export default function PortfolioClient({
         <section id="tentang">
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">{data.about.eyebrow}</div>
-            <h2 className="section-title" style={{ whiteSpace: "pre-line" }}>
-              {data.about.title}
-            </h2>
-            <p className="section-intro">{data.about.intro}</p>
+            <h2 className="section-title">Teknologi &amp; jalannya acara.</h2>
+            <p className="section-intro">
+              Lulusan Teknik Telekomunikasi berpengalaman dalam produksi siaran,
+              acara, dan multimedia audiovisual skala nasional hingga
+              internasional.
+            </p>
             <div className="grid2">
               <motion.div
                 className="panel"
@@ -522,7 +525,7 @@ export default function PortfolioClient({
                 <ul className="list-clean">
                   {data.about.focusItems.map((item, idx) => (
                     <li key={idx}>
-                      <b>{item.title}</b> — {item.description}
+                      <b>{item.title}:</b> {item.description}
                     </li>
                   ))}
                 </ul>
@@ -535,14 +538,10 @@ export default function PortfolioClient({
         <section id="pengalaman">
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Pengalaman profesional</div>
-            <h2 className="section-title">
-              Peran, tanggung jawab
-              <br />
-              dan perkembangan.
-            </h2>
+            <h2 className="section-title">Peran &amp; tanggung jawab.</h2>
             <p className="section-intro">
-              Pengalaman kerja yang membentuk kemampuan teknis, koordinasi, dan
-              pelaksanaan operasional.
+              Pengalaman kerja di bidang produksi siaran, acara, dan dukungan
+              multimedia.
             </p>
             <div className="timeline">
               {data.experiences.map((exp, idx) => (
@@ -580,14 +579,10 @@ export default function PortfolioClient({
         <section id="kompetensi">
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Kemampuan</div>
-            <h2 className="section-title">
-              Keahlian teknis
-              <br />
-              dan cara kerja.
-            </h2>
+            <h2 className="section-title">Keahlian teknis &amp; cara kerja.</h2>
             <p className="section-intro">
-              Kumpulan kemampuan yang dikembangkan melalui pekerjaan produksi,
-              dukungan kampus, organisasi, dan proyek teknis.
+              Kompetensi dari produksi siaran, manajemen acara, dan proyek
+              teknis.
             </p>
             <div className="grid2">
               {data.skillGroups.map((group, gIdx) => (
@@ -654,14 +649,9 @@ export default function PortfolioClient({
         <section id="proyek">
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Proyek &amp; acara terpilih</div>
-            <h2 className="section-title">
-              Pekerjaan yang pernah
-              <br />
-              menjadi bagian dari perjalanan.
-            </h2>
+            <h2 className="section-title">Karya &amp; keterlibatan.</h2>
             <p className="section-intro">
-              Rangkuman keterlibatan dalam acara, konferensi, dan pekerjaan
-              teknis. Dokumentasi visual dapat dikelola langsung melalui CMS.
+              Ringkasan keterlibatan dalam konferensi, acara, dan proyek teknis.
             </p>
             <div className="cards">
               {data.projects.map((proj, idx) => (
@@ -710,14 +700,9 @@ export default function PortfolioClient({
         <section id="organisasi">
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Organisasi &amp; kepanitiaan</div>
-            <h2 className="section-title">
-              Belajar memimpin,
-              <br />
-              mengelola, dan berkolaborasi.
-            </h2>
+            <h2 className="section-title">Kepemimpinan &amp; kolaborasi.</h2>
             <p className="section-intro">
-              Peran organisasi memperkuat pengalaman koordinasi, pengelolaan
-              kegiatan, komunikasi dan kerja lintas tim.
+              Pengalaman koordinasi kegiatan, logistik, dan kerja lintas divisi.
             </p>
             <div className="timeline">
               {data.organizations.map((org, idx) => (
@@ -811,14 +796,10 @@ export default function PortfolioClient({
         <section id="sertifikat">
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Sertifikasi &amp; penugasan resmi</div>
-            <h2 className="section-title">
-              Pembelajaran, pengakuan
-              <br />
-              dan tanggung jawab.
-            </h2>
+            <h2 className="section-title">Sertifikat &amp; surat tugas.</h2>
             <p className="section-intro">
-              Daftar sertifikat serta surat tugas yang tercantum di CV. Dokumen
-              asli dapat ditambahkan melalui CMS.
+              Daftar sertifikat serta surat tugas resmi. Klik kartu untuk melihat
+              detail atau unggah gambar melalui CMS.
             </p>
             <div className="cert-grid">
               {data.certificates.map((cert, idx) => (
@@ -840,11 +821,27 @@ export default function PortfolioClient({
                     }
                   }}
                 >
-                  <div className="cert-icon">
-                    <FontAwesomeIcon icon={getCertIcon(cert.icon)} />
+                  {cert.imageUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={cert.imageUrl}
+                      alt={cert.title}
+                      className="cert-card-bg"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="cert-card-placeholder">
+                      <FontAwesomeIcon icon={getCertIcon(cert.icon)} />
+                    </div>
+                  )}
+                  <div className="cert-card-overlay" />
+                  <div className="cert-card-body">
+                    <div className="cert-icon">
+                      <FontAwesomeIcon icon={getCertIcon(cert.icon)} />
+                    </div>
+                    <h3>{cert.title}</h3>
+                    <p>{cert.subtitle}</p>
                   </div>
-                  <h3>{cert.title}</h3>
-                  <p>{cert.subtitle}</p>
                 </motion.div>
               ))}
             </div>
@@ -855,14 +852,10 @@ export default function PortfolioClient({
         <section id="galeri">
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Galeri dokumentasi</div>
-            <h2 className="section-title">
-              Potongan cerita
-              <br />
-              di balik kegiatan.
-            </h2>
+            <h2 className="section-title">Dokumentasi kegiatan.</h2>
             <p className="section-intro">
-              Galeri menampilkan foto kegiatan, backstage, dokumentasi teknis,
-              dan momen personal yang dikelola melalui CMS.
+              Foto kegiatan, backstage, dan momen produksi yang dikelola melalui
+              CMS.
             </p>
             <div className="gallery-grid" id="galleryGrid">
               {data.gallery.map((tile, idx) => (

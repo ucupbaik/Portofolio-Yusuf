@@ -92,6 +92,7 @@ export interface CertificateItem {
   subtitle: string;
   meta: string;
   detail: string;
+  imageUrl?: string;
   documentUrl?: string;
 }
 

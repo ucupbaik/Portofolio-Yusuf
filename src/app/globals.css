@@ -661,49 +661,103 @@ section {
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  gap: 16px;
 }
 
 .cert-card {
-  padding: 20px;
+  position: relative;
+  min-height: 230px;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: #15191f;
-  transition: transform 0.25s, border-color 0.25s;
+  background: linear-gradient(145deg, #1b2230, #11151c);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .cert-card:hover {
   border-color: var(--orange);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.cert-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.cert-card:hover .cert-card-bg {
+  transform: scale(1.05);
+}
+
+.cert-card-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 80% 20%, rgba(255, 127, 0, 0.14), transparent 50%),
+    linear-gradient(145deg, #1b2331, #101319);
+  color: rgba(255, 127, 0, 0.22);
+  font-size: 3.2rem;
+}
+
+.cert-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 12, 15, 0.18) 0%,
+    rgba(11, 12, 15, 0.72) 55%,
+    rgba(11, 12, 15, 0.95) 100%
+  );
+  z-index: 1;
+}
+
+.cert-card-body {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
 }
 
 .cert-card h3 {
   font-size: 1rem;
-  margin: 8px 0;
+  margin: 10px 0 6px;
   font-weight: 700;
+  color: #f4f3ef;
 }
 
 .cert-card p {
-  font-size: 0.84rem;
-  color: var(--muted);
+  font-size: 0.82rem;
+  color: #c3cad3;
   margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .cert-icon {
-  height: 36px;
-  width: 36px;
-  border-radius: 10px;
+  height: 32px;
+  width: 32px;
+  border-radius: 9px;
   display: grid;
   place-items: center;
-  background: rgba(255, 127, 0, 0.12);
+  background: rgba(255, 127, 0, 0.16);
+  border: 1px solid rgba(255, 127, 0, 0.3);
   color: var(--orange);
   font-weight: 900;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 
 .cert-icon svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
 }
 
 .link-icon-badge {

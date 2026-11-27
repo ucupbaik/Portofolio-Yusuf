@@ -3,12 +3,12 @@ import { PortfolioData } from "@/types/portfolio";
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   hero: {
     status: "TERBUKA UNTUK PROYEK & KOLABORASI",
-    eyebrow: "Muhammad Yusuf Habibi · Purwokerto, Jawa Tengah",
-    headlineLine1: "Di balik layar,",
-    headlineHighlight: "semua harus",
-    headlineLine2: "terhubung.",
+    eyebrow: "Purwokerto, Jawa Tengah · Teknik Telekomunikasi",
+    headlineLine1: "Muhammad",
+    headlineHighlight: "Yusuf Habibi.",
+    headlineLine2: "",
     description:
-      "Lulusan S1 Teknik Telekomunikasi Telkom University Purwokerto dengan pengalaman di bidang broadcasting, live production, event production, dan multimedia audiovisual untuk acara berskala nasional maupun internasional.",
+      "Broadcast, Live Production & Event Technical Direction — berpengalaman dalam produksi siaran langsung, multi-kamera, dan multimedia audiovisual berskala nasional maupun internasional.",
     photoUrl: "/images/yusuf-hero.jpg",
     photoAlt:
       "Foto utama Muhammad Yusuf Habibi mengenakan rompi merah Telkom University di alam terbuka",
@@ -17,9 +17,9 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   },
   about: {
     eyebrow: "Tentang saya",
-    title: "Menghubungkan teknologi\ndan jalannya sebuah acara.",
+    title: "Teknologi & jalannya acara.",
     intro:
-      "Berpengalaman dalam mengelola operasional produksi siaran langsung, produksi multi-kamera, technical direction, serta koordinasi kru dan vendor untuk berbagai kebutuhan acara berskala nasional maupun internasional.",
+      "Lulusan Teknik Telekomunikasi dengan pengalaman produksi siaran, acara, dan multimedia audiovisual pada kegiatan kampus, konferensi nasional, hingga internasional.",
     profileParagraph1:
       "Saya terbiasa bertindak sebagai Technical Director dan Show Coordinator pada berbagai jenis acara—mulai dari seminar, wisuda, acara korporat, turnamen esports, hingga konser—dengan menyelaraskan rundown bersama tim panggung, multimedia, audio, dan visual secara real-time.",
     profileParagraph2:

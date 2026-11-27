@@ -1107,6 +1107,31 @@ export default function CmsDashboard({
                     />
                   </div>
                   <div className="cms-field">
+                    <label>Gambar Sertifikat (URL atau Unggah untuk Card Overlay)</label>
+                    <input
+                      className="field-input"
+                      placeholder="https://... atau unggah file di bawah"
+                      value={cert.imageUrl || ""}
+                      onChange={(e) => {
+                        const next = [...draft.certificates];
+                        next[idx] = { ...cert, imageUrl: e.target.value };
+                        setDraft({ ...draft, certificates: next });
+                      }}
+                    />
+                    <input
+                      type="file"
+                      accept="image/*"
+                      style={{ marginTop: 8 }}
+                      onChange={(e) =>
+                        handleImageUpload(e, (url) => {
+                          const next = [...draft.certificates];
+                          next[idx] = { ...cert, imageUrl: url };
+                          setDraft({ ...draft, certificates: next });
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="cms-field">
                     <label>Tautan Dokumen / Sertifikat (opsional)</label>
                     <input
                       className="field-input"

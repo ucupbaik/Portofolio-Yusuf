@@ -335,7 +335,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       gpa: "IPK: 3.56 / 4.00",
       mapUrl:
         "https://www.google.com/maps/search/?api=1&query=Telkom+University+Purwokerto",
-      mapLabel: "Lihat lokasi kampus di Google Maps ↗",
+      mapLabel: "Lihat lokasi kampus di Google Maps",
     },
     {
       id: "edu-smk",
@@ -344,7 +344,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       program: "Teknik Komputer dan Jaringan",
       mapUrl:
         "https://www.google.com/maps/search/?api=1&query=SMK+Telkom+1+Medan",
-      mapLabel: "Lihat lokasi sekolah di Google Maps ↗",
+      mapLabel: "Lihat lokasi sekolah di Google Maps",
     },
   ],
   certificates: [
@@ -456,10 +456,10 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       "Terbuka untuk kesempatan di bidang broadcasting, television production, live streaming, production house, event production, dan proyek teknologi lainnya.",
     email: "yusufhabibi99199@gmail.com",
     whatsappUrl: "https://wa.me/6282277706242",
-    whatsappLabel: "+62 822-7770-6242 ↗",
+    whatsappLabel: "+62 822-7770-6242",
     linkedinUrl: "https://www.linkedin.com/",
-    linkedinLabel: "Profil profesional ↗",
+    linkedinLabel: "Muhammad Yusuf Habibi",
     instagramUrl: "https://www.instagram.com/",
-    instagramLabel: "Galeri & aktivitas ↗",
+    instagramLabel: "@yusufhabibi",
   },
 };

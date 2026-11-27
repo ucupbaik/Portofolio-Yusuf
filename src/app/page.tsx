@@ -7,14 +7,7 @@ import { DEFAULT_PORTFOLIO_DATA } from "@/lib/default-data";
 async function PortfolioLoader() {
   await connection();
   const { data, storage } = await getPortfolioData();
-  const currentYear = new Date().getFullYear();
-  return (
-    <PortfolioClient
-      initialData={data}
-      initialStorage={storage}
-      currentYear={currentYear}
-    />
-  );
+  return <PortfolioClient initialData={data} initialStorage={storage} />;
 }
 
 export default function HomePage() {

@@ -8,12 +8,14 @@ import {
   faCamera,
   faCertificate,
   faCheckDouble,
+  faCircleInfo,
   faCirclePlay,
   faClipboardList,
   faClock,
   faComments,
   faDesktop,
   faDisplay,
+  faDownload,
   faEnvelope,
   faFileLines,
   faFilm,
@@ -145,5 +147,7 @@ export const UI_ICONS = {
   award: faAward,
   video: faVideo,
   camera: faCamera,
+  download: faDownload,
+  info: faCircleInfo,
 };
 

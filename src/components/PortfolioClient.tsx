@@ -19,11 +19,48 @@ import {
 } from "@/types/portfolio";
 import {
   getCertIcon,
-  getLinkIcon,
   SKILL_FA_ICONS,
   UI_ICONS,
 } from "@/lib/icons";
 import CmsDashboard from "./CmsDashboard";
+
+function cleanLabel(text: string): string {
+  return text.replace(/\s*↗\s*$/g, "").trim();
+}
+
+function resolveContactValue(
+  label: string,
+  url: string,
+  fallback: string
+): string {
+  const cleaned = cleanLabel(label);
+  const lower = cleaned.toLowerCase();
+  if (
+    !cleaned ||
+    lower === "hubungi melalui whatsapp" ||
+    lower === "profil profesional" ||
+    lower === "galeri & aktivitas"
+  ) {
+    try {
+      if (url.includes("wa.me/")) {
+        const digits = url.split("wa.me/")[1]?.split("?")[0];
+        if (digits) return `+${digits}`;
+      }
+      if (url.includes("instagram.com/")) {
+        const handle = url.split("instagram.com/")[1]?.replace(/\/+$/, "");
+        if (handle) return `@${handle}`;
+      }
+      if (url.includes("linkedin.com/in/")) {
+        const slug = url.split("linkedin.com/in/")[1]?.replace(/\/+$/, "");
+        if (slug) return `@${slug}`;
+      }
+    } catch {
+      // ignore
+    }
+    return fallback;
+  }
+  return cleaned;
+}
 
 interface ModalContent {
   title: string;
@@ -40,7 +77,6 @@ interface ModalContent {
 interface PortfolioClientProps {
   initialData: PortfolioData;
   initialStorage: "postgres" | "local";
-  currentYear?: number;
 }
 
 const sectionReveal = {
@@ -53,7 +89,6 @@ const sectionReveal = {
 export default function PortfolioClient({
   initialData,
   initialStorage,
-  currentYear = 2026,
 }: PortfolioClientProps) {
   const [data, setData] = useState<PortfolioData>(initialData);
   const [storageMode, setStorageMode] = useState<"postgres" | "local">(
@@ -289,7 +324,6 @@ export default function PortfolioClient({
               ["#organisasi", "Organisasi"],
               ["#sertifikat", "Sertifikat"],
               ["#galeri", "Galeri"],
-              ["#tautan", "Tautan"],
               ["#instagram", "Instagram"],
               ["#kontak", "Kontak"],
             ].map(([href, label]) => (
@@ -318,26 +352,17 @@ export default function PortfolioClient({
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
               <motion.div
-                className="status"
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.1, duration: 0.45 }}
-              >
-                <span className="pulse" /> {data.hero.status}
-              </motion.div>
-              <motion.div
                 className="eyebrow"
-                style={{ marginTop: 22 }}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.18, duration: 0.5 }}
+                transition={{ delay: 0.12, duration: 0.5 }}
               >
                 {data.hero.eyebrow}
               </motion.div>
               <motion.h1
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.25, duration: 0.65 }}
+                transition={{ delay: 0.2, duration: 0.65 }}
               >
                 {data.hero.headlineLine1}
                 <span>{data.hero.headlineHighlight}</span>
@@ -347,7 +372,7 @@ export default function PortfolioClient({
                 className="hero-copy"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.35, duration: 0.6 }}
+                transition={{ delay: 0.3, duration: 0.6 }}
               >
                 {data.hero.description}
               </motion.p>
@@ -355,7 +380,7 @@ export default function PortfolioClient({
                 className="hero-meta"
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45, duration: 0.55 }}
+                transition={{ delay: 0.4, duration: 0.55 }}
               >
                 <motion.a
                   whileHover={{ y: -3, scale: 1.02 }}
@@ -364,7 +389,7 @@ export default function PortfolioClient({
                   href="#proyek"
                 >
                   <FontAwesomeIcon icon={UI_ICONS.video} />
-                  Lihat proyek terpilih ↗
+                  Lihat proyek terpilih
                 </motion.a>
                 <motion.a
                   whileHover={{ y: -3, scale: 1.02 }}
@@ -374,6 +399,22 @@ export default function PortfolioClient({
                 >
                   <FontAwesomeIcon icon={UI_ICONS.email} />
                   Hubungi saya
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="btn"
+                  href={
+                    data.links?.find(
+                      (l) => l.title.toLowerCase().includes("cv") && l.url
+                    )?.url || "/cv/CV_Muhammad_Yusuf_Habibi.pdf"
+                  }
+                  download="CV_Muhammad_Yusuf_Habibi.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FontAwesomeIcon icon={UI_ICONS.download} />
+                  Download CV
                 </motion.a>
               </motion.div>
             </motion.div>
@@ -603,7 +644,8 @@ export default function PortfolioClient({
                       className="btn btn-small"
                       onClick={() => openProjectModal(proj)}
                     >
-                      Baca rincian ↗
+                      <FontAwesomeIcon icon={UI_ICONS.info} />
+                      Baca rincian
                     </motion.button>
                   </div>
                 </motion.article>
@@ -657,50 +699,6 @@ export default function PortfolioClient({
           </motion.div>
         </section>
 
-        {/* CAPSTONE */}
-        <section id="capstone">
-          <motion.div className="wrap" {...sectionReveal}>
-            <div className="eyebrow">{data.capstone.eyebrow}</div>
-            <h2 className="section-title" style={{ whiteSpace: "pre-line" }}>
-              {data.capstone.title}
-            </h2>
-            <p className="section-intro">{data.capstone.subtitle}</p>
-            <div className="grid2">
-              <div className="panel">
-                <h3>Tujuan &amp; pendekatan</h3>
-                <p className="about-text">{data.capstone.objective}</p>
-                <h3>Komponen sistem</h3>
-                <div className="chips">
-                  {data.capstone.components.map((comp) => (
-                    <motion.span
-                      className="chip"
-                      key={comp}
-                      whileHover={{ y: -3, scale: 1.03 }}
-                    >
-                      <span className="chip-icon">
-                        <FontAwesomeIcon
-                          icon={SKILL_FA_ICONS[comp] || UI_ICONS.award}
-                        />
-                      </span>
-                      {comp}
-                    </motion.span>
-                  ))}
-                </div>
-              </div>
-              <div className="panel">
-                <h3>Alur sistem</h3>
-                <ul className="list-clean">
-                  {data.capstone.steps.map((step, i) => (
-                    <li key={i}>
-                      <b>{step.title}</b> — {step.description}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </motion.div>
-        </section>
-
         {/* PENDIDIKAN */}
         <section id="pendidikan">
           <motion.div className="wrap" {...sectionReveal}>
@@ -749,7 +747,7 @@ export default function PortfolioClient({
                     >
                       <FontAwesomeIcon icon={UI_ICONS.location} />
                     </span>{" "}
-                    {edu.mapLabel}
+                    {cleanLabel(edu.mapLabel)}
                   </a>
                 </motion.div>
               ))}
@@ -849,64 +847,6 @@ export default function PortfolioClient({
           </motion.div>
         </section>
 
-        {/* TAUTAN */}
-        <section id="tautan">
-          <motion.div className="wrap" {...sectionReveal}>
-            <div className="eyebrow">Tautan pilihan</div>
-            <h2 className="section-title">
-              Dokumen dan karya
-              <br />
-              dalam satu tempat.
-            </h2>
-            <p className="section-intro">
-              Tautan berjudul khusus seperti CV, showreel, dokumentasi, atau
-              halaman proyek dapat dikelola melalui CMS.
-            </p>
-            <div className="links-grid">
-              {data.links.map((lk) => (
-                <motion.article
-                  className="link-card"
-                  key={lk.id}
-                  whileHover={{ y: -4 }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 10,
-                      marginBottom: 4,
-                    }}
-                  >
-                    <span className="link-icon-badge">
-                      <FontAwesomeIcon icon={getLinkIcon(lk.title)} />
-                    </span>
-                    <b>{lk.title}</b>
-                  </div>
-                  <small>{lk.subtitle}</small>
-                  {lk.url ? (
-                    <a
-                      className="btn btn-small"
-                      href={lk.url}
-                      target={lk.url.startsWith("mailto:") ? undefined : "_blank"}
-                      rel={
-                        lk.url.startsWith("mailto:")
-                          ? undefined
-                          : "noopener noreferrer"
-                      }
-                    >
-                      {lk.buttonLabel || "Buka tautan ↗"}
-                    </a>
-                  ) : (
-                    <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
-                      {lk.placeholderText || "Dokumen dapat ditambahkan di CMS"}
-                    </span>
-                  )}
-                </motion.article>
-              ))}
-            </div>
-          </motion.div>
-        </section>
-
         {/* INSTAGRAM */}
         <section id="instagram">
           <motion.div className="wrap" {...sectionReveal}>
@@ -950,7 +890,7 @@ export default function PortfolioClient({
                       rel="noopener noreferrer"
                     >
                       <FontAwesomeIcon icon={UI_ICONS.instagram} />
-                      Kunjungi Instagram ↗
+                      Kunjungi Instagram
                     </a>
                   </div>
                 </motion.article>
@@ -983,7 +923,7 @@ export default function PortfolioClient({
                         <FontAwesomeIcon icon={UI_ICONS.email} />
                       </span>
                       <span className="contact-link-text">
-                        <span className="contact-link-label">Surel</span>
+                        <span className="contact-link-label">Email</span>
                         <strong>{data.contact.email}</strong>
                       </span>
                     </motion.a>
@@ -999,7 +939,13 @@ export default function PortfolioClient({
                       </span>
                       <span className="contact-link-text">
                         <span className="contact-link-label">WhatsApp</span>
-                        <strong>{data.contact.whatsappLabel}</strong>
+                        <strong>
+                          {resolveContactValue(
+                            data.contact.whatsappLabel,
+                            data.contact.whatsappUrl,
+                            "+62 822-7770-6242"
+                          )}
+                        </strong>
                       </span>
                     </motion.a>
                     <motion.a
@@ -1014,7 +960,13 @@ export default function PortfolioClient({
                       </span>
                       <span className="contact-link-text">
                         <span className="contact-link-label">LinkedIn</span>
-                        <strong>{data.contact.linkedinLabel}</strong>
+                        <strong>
+                          {resolveContactValue(
+                            data.contact.linkedinLabel,
+                            data.contact.linkedinUrl,
+                            "Muhammad Yusuf Habibi"
+                          )}
+                        </strong>
                       </span>
                     </motion.a>
                     <motion.a
@@ -1029,7 +981,13 @@ export default function PortfolioClient({
                       </span>
                       <span className="contact-link-text">
                         <span className="contact-link-label">Instagram</span>
-                        <strong>{data.contact.instagramLabel}</strong>
+                        <strong>
+                          {resolveContactValue(
+                            data.contact.instagramLabel,
+                            data.contact.instagramUrl,
+                            "@yusufhabibi"
+                          )}
+                        </strong>
                       </span>
                     </motion.a>
                   </div>
@@ -1095,17 +1053,6 @@ export default function PortfolioClient({
           </motion.div>
         </section>
       </main>
-
-      <footer className="footer">
-        <div className="footer-inner">
-          <span>
-            © {currentYear} Muhammad Yusuf Habibi · Portofolio profesional
-          </span>
-          <span>
-            Dirancang untuk menampilkan pengalaman, karya, dan perjalanan.
-          </span>
-        </div>
-      </footer>
 
       {/* LOGIN MODAL CMS */}
       <AnimatePresence>
@@ -1198,8 +1145,12 @@ export default function PortfolioClient({
             >
               <div className="modal-head">
                 <h3>{modal.title}</h3>
-                <button className="close" onClick={() => setModal(null)}>
-                  Tutup <FontAwesomeIcon icon={UI_ICONS.close} />
+                <button
+                  className="close"
+                  aria-label="Tutup"
+                  onClick={() => setModal(null)}
+                >
+                  <FontAwesomeIcon icon={UI_ICONS.close} />
                 </button>
               </div>
               <div>

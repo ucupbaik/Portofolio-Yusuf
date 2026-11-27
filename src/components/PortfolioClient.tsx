@@ -963,115 +963,129 @@ export default function PortfolioClient({
         <section id="kontak">
           <motion.div className="wrap" {...sectionReveal}>
             <div className="contact-box">
-              <div className="eyebrow">{data.contact.eyebrow}</div>
-              <h2 style={{ whiteSpace: "pre-line" }}>{data.contact.title}</h2>
-              <p className="section-intro">{data.contact.intro}</p>
-              <div className="hero-meta">
-                <motion.a
-                  whileHover={{ y: -3 }}
-                  className="btn btn-primary contact-link"
-                  href={`mailto:${data.contact.email}`}
-                >
-                  <span className="contact-icon">
-                    <FontAwesomeIcon icon={UI_ICONS.email} />
-                  </span>
-                  <span>
-                    Surel<strong>{data.contact.email} ↗</strong>
-                  </span>
-                </motion.a>
-                <motion.a
-                  whileHover={{ y: -3 }}
-                  className="btn contact-link"
-                  href={data.contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="contact-icon">
-                    <FontAwesomeIcon icon={UI_ICONS.whatsapp} />
-                  </span>
-                  <span>
-                    WhatsApp<strong>{data.contact.whatsappLabel}</strong>
-                  </span>
-                </motion.a>
-                <motion.a
-                  whileHover={{ y: -3 }}
-                  className="btn contact-link"
-                  href={data.contact.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="contact-icon">
-                    <FontAwesomeIcon icon={UI_ICONS.linkedin} />
-                  </span>
-                  <span>
-                    LinkedIn<strong>{data.contact.linkedinLabel}</strong>
-                  </span>
-                </motion.a>
-                <motion.a
-                  whileHover={{ y: -3 }}
-                  className="btn contact-link"
-                  href={data.contact.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="contact-icon">
-                    <FontAwesomeIcon icon={UI_ICONS.instagram} />
-                  </span>
-                  <span>
-                    Instagram<strong>{data.contact.instagramLabel}</strong>
-                  </span>
-                </motion.a>
-              </div>
-
-              {/* Form Pesan Langsung ke Database */}
-              <form
-                onSubmit={handleContactSubmit}
-                className="contact-form-grid"
-              >
-                <input
-                  className="field-input"
-                  placeholder="Nama Anda"
-                  required
-                  value={msgName}
-                  onChange={(e) => setMsgName(e.target.value)}
-                />
-                <input
-                  className="field-input"
-                  type="email"
-                  placeholder="Email Anda"
-                  required
-                  value={msgEmail}
-                  onChange={(e) => setMsgEmail(e.target.value)}
-                />
-                <input
-                  className="field-input"
-                  style={{ gridColumn: "1 / -1" }}
-                  placeholder="Subjek / Keperluan (opsional)"
-                  value={msgSubject}
-                  onChange={(e) => setMsgSubject(e.target.value)}
-                />
-                <textarea
-                  className="field-textarea"
-                  style={{ gridColumn: "1 / -1" }}
-                  rows={3}
-                  placeholder="Tulis pesan Anda di sini..."
-                  required
-                  value={msgBody}
-                  onChange={(e) => setMsgBody(e.target.value)}
-                />
-                <div style={{ gridColumn: "1 / -1" }}>
-                  <motion.button
-                    whileHover={{ y: -2, scale: 1.01 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="btn btn-primary"
-                    type="submit"
-                    disabled={msgSending}
-                  >
-                    <FontAwesomeIcon icon={UI_ICONS.send} />
-                    {msgSending ? "Mengirim..." : "Kirim Pesan"}
-                  </motion.button>
+              <div className="contact-unified-grid">
+                <div>
+                  <div className="eyebrow">{data.contact.eyebrow}</div>
+                  <h2 style={{ whiteSpace: "pre-line" }}>
+                    {data.contact.title}
+                  </h2>
+                  <p className="section-intro" style={{ marginBottom: 0 }}>
+                    {data.contact.intro}
+                  </p>
+                  <div className="contact-buttons-grid">
+                    <motion.a
+                      whileHover={{ y: -2 }}
+                      className="btn btn-primary contact-link"
+                      href={`mailto:${data.contact.email}`}
+                    >
+                      <span className="contact-icon">
+                        <FontAwesomeIcon icon={UI_ICONS.email} />
+                      </span>
+                      <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+                        Surel<strong>{data.contact.email}</strong>
+                      </span>
+                    </motion.a>
+                    <motion.a
+                      whileHover={{ y: -2 }}
+                      className="btn contact-link"
+                      href={data.contact.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="contact-icon">
+                        <FontAwesomeIcon icon={UI_ICONS.whatsapp} />
+                      </span>
+                      <span>
+                        WhatsApp<strong>{data.contact.whatsappLabel}</strong>
+                      </span>
+                    </motion.a>
+                    <motion.a
+                      whileHover={{ y: -2 }}
+                      className="btn contact-link"
+                      href={data.contact.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="contact-icon">
+                        <FontAwesomeIcon icon={UI_ICONS.linkedin} />
+                      </span>
+                      <span>
+                        LinkedIn<strong>{data.contact.linkedinLabel}</strong>
+                      </span>
+                    </motion.a>
+                    <motion.a
+                      whileHover={{ y: -2 }}
+                      className="btn contact-link"
+                      href={data.contact.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="contact-icon">
+                        <FontAwesomeIcon icon={UI_ICONS.instagram} />
+                      </span>
+                      <span>
+                        Instagram<strong>{data.contact.instagramLabel}</strong>
+                      </span>
+                    </motion.a>
+                  </div>
                 </div>
-              </form>
+
+                {/* Form Pesan Langsung ke Database */}
+                <form
+                  onSubmit={handleContactSubmit}
+                  className="contact-form-grid"
+                >
+                  <div style={{ gridColumn: "1 / -1", marginBottom: 2 }}>
+                    <strong style={{ fontSize: "0.95rem" }}>
+                      Kirim Pesan Langsung
+                    </strong>
+                  </div>
+                  <input
+                    className="field-input"
+                    placeholder="Nama Anda"
+                    required
+                    value={msgName}
+                    onChange={(e) => setMsgName(e.target.value)}
+                  />
+                  <input
+                    className="field-input"
+                    type="email"
+                    placeholder="Email Anda"
+                    required
+                    value={msgEmail}
+                    onChange={(e) => setMsgEmail(e.target.value)}
+                  />
+                  <input
+                    className="field-input"
+                    style={{ gridColumn: "1 / -1" }}
+                    placeholder="Subjek / Keperluan (opsional)"
+                    value={msgSubject}
+                    onChange={(e) => setMsgSubject(e.target.value)}
+                  />
+                  <textarea
+                    className="field-textarea"
+                    style={{ gridColumn: "1 / -1" }}
+                    rows={3}
+                    placeholder="Tulis pesan Anda di sini..."
+                    required
+                    value={msgBody}
+                    onChange={(e) => setMsgBody(e.target.value)}
+                  />
+                  <div style={{ gridColumn: "1 / -1" }}>
+                    <motion.button
+                      whileHover={{ y: -2, scale: 1.01 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="btn btn-primary"
+                      style={{ width: "100%" }}
+                      type="submit"
+                      disabled={msgSending}
+                    >
+                      <FontAwesomeIcon icon={UI_ICONS.send} />
+                      {msgSending ? "Mengirim..." : "Kirim Pesan"}
+                    </motion.button>
+                  </div>
+                </form>
+              </div>
             </div>
           </motion.div>
         </section>

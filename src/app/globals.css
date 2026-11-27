@@ -58,7 +58,7 @@ img {
 }
 
 section {
-  padding: 92px 24px;
+  padding: 72px 24px;
 }
 
 .wrap {
@@ -69,38 +69,38 @@ section {
 .eyebrow {
   color: var(--orange);
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
   font-weight: 750;
 }
 
 .section-title {
-  font-size: clamp(1.85rem, 3.6vw, 3.2rem);
-  line-height: 1.09;
-  letter-spacing: -0.04em;
-  margin: 12px 0 18px;
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 10px 0 14px;
   font-weight: 700;
 }
 
 .section-intro {
   color: var(--muted);
-  max-width: 730px;
-  margin-bottom: 34px;
-  font-size: 1rem;
+  max-width: 680px;
+  margin-bottom: 28px;
+  font-size: 0.94rem;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 12px 18px;
+  gap: 8px;
+  padding: 10px 16px;
   border-radius: 999px;
   border: 1px solid var(--line);
   transition: transform 0.25s, background 0.25s, border-color 0.25s;
   color: var(--text);
   background: transparent;
-  font-size: 0.94rem;
+  font-size: 0.88rem;
 }
 
 .btn svg,
@@ -235,10 +235,10 @@ section {
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 6.8vw, 6.2rem);
-  line-height: 0.95;
-  letter-spacing: -0.065em;
-  margin: 22px 0 18px;
+  font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  margin: 18px 0 16px;
   font-weight: 800;
 }
 
@@ -248,9 +248,9 @@ section {
 }
 
 .hero-copy {
-  max-width: 630px;
+  max-width: 600px;
   color: #b6bdc5;
-  font-size: 1.03rem;
+  font-size: 0.98rem;
 }
 
 .hero-meta {
@@ -493,13 +493,13 @@ section {
 .chip {
   border: 1px solid #323842;
   border-radius: 999px;
-  padding: 7px 13px 7px 8px;
+  padding: 6px 11px 6px 7px;
   color: #c9cdd3;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   background: #151920;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   transition: transform 0.24s, border-color 0.24s, background 0.24s;
 }
 
@@ -512,20 +512,20 @@ section {
 .chip-icon {
   display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 21px;
+  height: 21px;
   border-radius: 999px;
   background: rgba(255, 127, 0, 0.14);
   color: var(--orange);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   line-height: 1;
   flex: 0 0 auto;
   transition: transform 0.22s, background 0.22s;
 }
 
 .chip-icon svg {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
 }
 
 .chip:hover .chip-icon {
@@ -559,24 +559,24 @@ section {
 }
 
 .contact-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   display: inline-grid;
   place-items: center;
   background: #202630;
   color: #e8edf4;
-  font-weight: 900;
-  font-size: 1rem;
-  margin: 0 12px 0 0;
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin: 0 10px 0 0;
   border: 1px solid #343c46;
   flex: 0 0 auto;
   transition: transform 0.25s, border-color 0.25s, color 0.25s;
 }
 
 .contact-icon svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .contact-link {
@@ -584,9 +584,9 @@ section {
   flex-direction: row;
   align-items: center;
   gap: 0;
-  font-size: 0.92rem;
-  line-height: 1.38;
-  padding: 10px 16px 10px 10px;
+  font-size: 0.84rem;
+  line-height: 1.32;
+  padding: 8px 14px 8px 8px;
 }
 
 .contact-link strong {
@@ -660,26 +660,26 @@ section {
 }
 
 .cert-icon {
-  height: 42px;
-  width: 42px;
-  border-radius: 12px;
+  height: 36px;
+  width: 36px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   background: rgba(255, 127, 0, 0.12);
   color: var(--orange);
   font-weight: 900;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
 }
 
 .cert-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
 }
 
 .link-icon-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   display: inline-grid;
   place-items: center;
   background: rgba(255, 127, 0, 0.12);
@@ -688,8 +688,8 @@ section {
 }
 
 .link-icon-badge svg {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
 }
 
 .links-grid {
@@ -764,27 +764,42 @@ section {
 
 .contact-box {
   border: 1px solid #353b44;
-  border-radius: 26px;
-  padding: clamp(24px, 5vw, 50px);
+  border-radius: 24px;
+  padding: clamp(22px, 3.6vw, 38px);
   background: radial-gradient(circle at 100% 0%, rgba(0, 168, 232, 0.13), transparent 35%),
     linear-gradient(140deg, #171b22, #101216);
 }
 
 .contact-box h2 {
-  font-size: clamp(2rem, 4.4vw, 3.6rem);
-  letter-spacing: -0.05em;
-  line-height: 1.06;
-  margin: 12px 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  margin: 10px 0 12px;
   font-weight: 800;
 }
 
-.contact-form-grid {
-  margin-top: 32px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+.contact-unified-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-buttons-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: rgba(11, 13, 17, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  padding: 18px;
 }
 
 .field-input,
@@ -1208,7 +1223,8 @@ section {
     grid-template-columns: repeat(2, 1fr);
   }
   .cms-stats,
-  .cms-grid {
+  .cms-grid,
+  .contact-unified-grid {
     grid-template-columns: 1fr;
   }
   .cms-nav {
@@ -1264,6 +1280,7 @@ section {
   .cert-grid,
   .links-grid,
   .insta-grid,
+  .contact-buttons-grid,
   .contact-form-grid {
     grid-template-columns: 1fr;
   }

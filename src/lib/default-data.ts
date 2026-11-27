@@ -423,24 +423,22 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   ],
   links: [
     {
-      id: "link-linkedin",
-      title: "LinkedIn",
-      subtitle: "Profil profesional",
-      url: "https://www.linkedin.com/",
-      buttonLabel: "Buka tautan ↗",
-    },
-    {
-      id: "link-email",
-      title: "Email",
-      subtitle: "yusufhabibi99199@gmail.com",
-      url: "mailto:yusufhabibi99199@gmail.com",
-      buttonLabel: "Kirim email ↗",
-    },
-    {
       id: "link-cv",
       title: "CV",
       subtitle: "Curriculum Vitae",
       placeholderText: "Dokumen dapat diunggah pada CMS",
+    },
+    {
+      id: "link-showreel",
+      title: "Showreel & Dokumentasi",
+      subtitle: "Portofolio Produksi & Live Event",
+      placeholderText: "Tautan video / drive dapat ditambahkan di CMS",
+    },
+    {
+      id: "link-capstone",
+      title: "Capstone Design IoT",
+      subtitle: "Dokumentasi Teknis & Purwarupa",
+      placeholderText: "Tautan repositori / laporan dapat ditambahkan di CMS",
     },
   ],
   instagram: [

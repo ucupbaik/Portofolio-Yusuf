@@ -2,13 +2,13 @@ import { PortfolioData } from "@/types/portfolio";
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   hero: {
-    status: "TERBUKA UNTUK PROYEK & KOLABORASI",
-    eyebrow: "Purwokerto, Jawa Tengah · Teknik Telekomunikasi",
+    status: "",
+    eyebrow: "",
     headlineLine1: "Muhammad",
     headlineHighlight: "Yusuf Habibi.",
     headlineLine2: "",
     description:
-      "Broadcast, Live Production & Event Technical Direction — berpengalaman dalam produksi siaran langsung, multi-kamera, dan multimedia audiovisual berskala nasional maupun internasional.",
+      "Halo! Aku lulusan Teknik Telekomunikasi yang aktif di dunia broadcasting, live production, dan event technical direction—senang menghubungkan tim, perangkat, dan alur acara biar setiap momen berjalan mulus.",
     photoUrl: "/images/yusuf-hero.jpg",
     photoAlt:
       "Foto utama Muhammad Yusuf Habibi mengenakan rompi merah Telkom University di alam terbuka",
@@ -16,14 +16,14 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     photoTagline: "Broadcasting · Technical Direction · AV Production",
   },
   about: {
-    eyebrow: "Tentang saya",
+    eyebrow: "Kenalan yuk",
     title: "Teknologi & jalannya acara.",
     intro:
-      "Lulusan Teknik Telekomunikasi dengan pengalaman produksi siaran, acara, dan multimedia audiovisual pada kegiatan kampus, konferensi nasional, hingga internasional.",
+      "Lulusan Teknik Telekomunikasi dengan pengalaman produksi siaran, acara, dan multimedia audiovisual di kegiatan kampus, konferensi nasional, hingga internasional.",
     profileParagraph1:
-      "Saya terbiasa bertindak sebagai Technical Director dan Show Coordinator pada berbagai jenis acara—mulai dari seminar, wisuda, acara korporat, turnamen esports, hingga konser—dengan menyelaraskan rundown bersama tim panggung, multimedia, audio, dan visual secara real-time.",
+      "Aku terbiasa kerja di lapangan sebagai Technical Director maupun Show Coordinator di berbagai acara—mulai dari seminar, wisuda, acara korporat, turnamen esports, sampai konser—bareng tim panggung, multimedia, audio, dan visual.",
     profileParagraph2:
-      "Memiliki minat karier pada bidang broadcasting, television production, live streaming, production house, event production, serta terbuka terhadap peluang pengembangan karier di bidang teknologi lainnya.",
+      "Sekarang aku terus mendalami dunia broadcasting, television production, live streaming, production house, dan event production, serta terbuka banget untuk kolaborasi atau project seru lainnya.",
     focusItems: [
       {
         title: "Produksi siaran langsung",
@@ -55,7 +55,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   experiences: [
     {
       id: "exp-meepo",
-      date: "2023 — SEKARANG · FREELANCE",
+      date: "15 Januari 2023 — Sekarang · Freelance",
       organization: "Meepo Digital Projek — Purwokerto, Jawa Tengah",
       role: "Event Specialist & Technical Coordinator (Freelance)",
       description:
@@ -63,7 +63,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: "exp-internship",
-      date: "2023 — 2026 · MAGANG",
+      date: "01 Agustus 2023 — 31 Januari 2026 · Magang",
       organization:
         "Telkom University Purwokerto — Advance Learning & Pusat Bahasa",
       role: "Multimedia & E-Learning Support Intern",
@@ -72,7 +72,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: "exp-aslab",
-      date: "2024 — 2025 · 2 SEMESTER AKADEMIK",
+      date: "01 September 2024 — 30 Juni 2025 · 2 Semester Akademik",
       organization: "Telkom University Purwokerto",
       role: "Asisten Laboratorium E-Learning",
       description:
@@ -153,7 +153,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       id: "agers",
       badgeTitle: "AGERS & OETIC 2025",
       badgeSubtitle: "Konferensi Internasional · Hybrid",
-      meta: "Desember 2025 · Purwokerto · 4 Hari",
+      meta: "10–13 Desember 2025 · Purwokerto",
       title: "Konferensi Internasional AGERS & OETIC 2025",
       summary:
         "Technical Lead & Live Streaming Operator. Memimpin operasional teknis siaran langsung konferensi internasional berformat hybrid selama 4 hari.",
@@ -169,7 +169,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       id: "centive",
       badgeTitle: "CENTIVE 2023–2025",
       badgeSubtitle: "Konferensi Nasional · 3 Edisi",
-      meta: "2023 · 2024 · 2025 · Purwokerto",
+      meta: "18 November 2023 · 16 November 2024 · 15 November 2025",
       title: "Konferensi Nasional CENTIVE",
       summary:
         "Technical Lead & Live Streaming Operator pada 3 edisi (2023, 2024, 2025) dengan capaian status siaran zero-downtime.",
@@ -185,7 +185,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       id: "comnetsat",
       badgeTitle: "IEEE COMNETSAT 2024",
       badgeSubtitle: "Konferensi Internasional",
-      meta: "November 2024 · Mataram, Lombok",
+      meta: "20–22 November 2024 · Mataram, Lombok",
       title: "IEEE COMNETSAT 2024",
       summary:
         "Technical & Live Streaming Operator (Staf Divisi Event). Menyelaraskan tim audiovisual, live streaming, dan konfigurasi LAN/WLAN.",
@@ -201,7 +201,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       id: "launch",
       badgeTitle: "GRAND LAUNCHING TEL-U",
       badgeSubtitle: "Acara Institusi · Zero-Downtime",
-      meta: "Oktober 2024 · Telkom University Purwokerto",
+      meta: "15 Oktober 2024 · Telkom University Purwokerto",
       title: "Grand Launching Telkom University Purwokerto",
       summary:
         "Tim Backstage (Divisi Acara). Mengeksekusi siaran langsung institusi, integrasi audio–videotron, dan gladi bersih hingga zero-downtime.",
@@ -217,7 +217,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       id: "esports",
       badgeTitle: "ESPORTS BROADCAST",
       badgeSubtitle: "UKM Esports · Nasional",
-      meta: "2022 — 2025 · Telkom University Purwokerto",
+      meta: "01 Oktober 2022 — 30 September 2025 · Tel-U Purwokerto",
       title: "Turnamen Esports & Organisasi",
       summary:
         "Wakil Ketua & Staf EO UKM Esports Tel-U. Menyelenggarakan turnamen universitas hingga nasional serta operasional siaran kompetisi.",
@@ -233,7 +233,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       id: "iot",
       badgeTitle: "CAPSTONE DESIGN · IoT",
       badgeSubtitle: "ESP32 · YOLO · MQTT",
-      meta: "2026 · Ketua Tim · Telkom University Purwokerto",
+      meta: "15 Januari 2026 · Ketua Tim · Tel-U Purwokerto",
       title: "Sistem Pemilah Sampah Otomatis Berbasis IoT",
       summary:
         "Purwarupa ESP32 + kamera YOLO (plastik, kertas, kaleng), sensor ultrasonik, servo, komunikasi MQTT, dan aplikasi seluler real-time.",
@@ -249,7 +249,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   organizations: [
     {
       id: "org-esports-wk",
-      date: "2024 — 2025",
+      date: "01 Oktober 2024 — 30 September 2025",
       organization: "UKM Esports — Telkom University Purwokerto",
       role: "Wakil Ketua",
       description:
@@ -257,7 +257,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: "org-esports-eo",
-      date: "2022 — 2024",
+      date: "01 Oktober 2022 — 30 September 2024",
       organization: "UKM Esports — Telkom University Purwokerto",
       role: "Staf Event Organizer",
       description:
@@ -265,7 +265,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: "org-pkkmb",
-      date: "2023 · 2024 — 2025",
+      date: "14 September 2023 — 20 September 2025",
       organization: "PKKMB — Telkom University Purwokerto",
       role: "Staf Divisi Logistik (2023) → Koordinator Divisi Logistik (2024–2025)",
       description:
@@ -273,7 +273,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: "org-satria",
-      date: "2023 — 2025",
+      date: "01 Agustus 2023 — 30 Agustus 2025",
       organization: "Satria Muda — Telkom University Purwokerto",
       role: "Staf Divisi PDD",
       description:
@@ -281,7 +281,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: "org-pemira",
-      date: "2022 — 2023",
+      date: "01 Desember 2022 — 20 Desember 2023",
       organization: "PEMIRA — Telkom University Purwokerto",
       role: "Staf Divisi IT Team (2022) · Staf Biro Kominfo (2023)",
       description:
@@ -329,7 +329,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   educations: [
     {
       id: "edu-telu",
-      period: "2022 — 2026",
+      period: "01 September 2022 — 30 Agustus 2026",
       institution: "Telkom University Purwokerto",
       program: "Sarjana Teknik (S.T.), Teknik Telekomunikasi",
       gpa: "IPK: 3.56 / 4.00",
@@ -339,7 +339,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: "edu-smk",
-      period: "2019 — 2022",
+      period: "15 Juli 2019 — 30 Juni 2022",
       institution: "SMK Telkom 1 Medan",
       program: "Teknik Komputer dan Jaringan",
       mapUrl:
@@ -364,7 +364,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       title: "Sertifikat Student Internship",
       subtitle:
         "Advance Learning & Pusat Bahasa — Telkom University Purwokerto",
-      meta: "2023–2026 · Multimedia & E-Learning Support",
+      meta: "01 Agustus 2023 — 31 Januari 2026 · Multimedia & E-Learning Support",
       detail:
         "Sertifikat magang resmi pada unit Advance Learning & Pusat Bahasa, Telkom University Purwokerto dalam mendukung sistem e-learning, perangkat audiovisual, encoding, dan live streaming.",
     },
@@ -374,7 +374,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       title: "Sertifikat Asisten Laboratorium E-Learning",
       subtitle:
         "Telkom University Purwokerto · Semester Ganjil & Genap 2024/2025",
-      meta: "2 Semester Akademik · 2024/2025",
+      meta: "01 September 2024 — 30 Juni 2025 · 2 Semester Akademik",
       detail:
         "Penugasan resmi sebagai Asisten Laboratorium E-Learning pada Semester Ganjil & Genap 2024/2025 dalam kesiapan perangkat keras/lunak multimedia dan pendampingan praktikum.",
     },
@@ -383,7 +383,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       icon: "OPS",
       title: "Coordinator Logistics and Operations",
       subtitle: "Telkom Orientation Days 2025",
-      meta: "Telkom Orientation Days 2025",
+      meta: "15 September 2025 · Telkom Orientation Days",
       detail:
         "Penugasan sebagai Coordinator Logistics and Operations pada kegiatan Telkom Orientation Days 2025.",
     },
@@ -393,7 +393,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       title: "Surat Tugas Resmi (2024–2025)",
       subtitle:
         "FLS2N 2024, Visi Misi Tel-U, Tim FOH CALMS/CECOND/CeLVI, Divisi Live Stream CENTIVE 2024, Operator Workshop Akreditasi LAM INFOKOM, Workshop Kampus Ramah Disabilitas & Central Java Student Leader Summit 2025",
-      meta: "Penugasan Institusional & Live Event 2024–2025",
+      meta: "Januari 2024 — Desember 2025 · Penugasan Institusional",
       detail:
         "Kumpulan surat tugas resmi tahun 2024–2025 meliputi: FLS2N 2024, Visi Misi Tel-U, Tim FOH CALMS/CECOND/CeLVI, Divisi Live Stream CENTIVE 2024, Operator Workshop Akreditasi LAM INFOKOM, Workshop Kampus Ramah Disabilitas, dan Central Java Student Leader Summit 2025.",
     },

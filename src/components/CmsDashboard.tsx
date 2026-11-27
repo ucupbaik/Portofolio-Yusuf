@@ -17,28 +17,28 @@ type TabKey =
   | "hero"
   | "about"
   | "experiences"
+  | "skills"
   | "projects"
   | "organizations"
-  | "gallery"
-  | "certificates"
-  | "links"
-  | "instagram"
   | "education"
+  | "certificates"
+  | "gallery"
+  | "instagram"
   | "contact"
   | "messages";
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: "overview", label: "Ringkasan" },
-  { key: "hero", label: "Profil & Hero" },
-  { key: "about", label: "Tentang Saya" },
+  { key: "hero", label: "Hero & Foto" },
+  { key: "about", label: "Tentang & Fokus" },
   { key: "experiences", label: "Pengalaman" },
-  { key: "projects", label: "Proyek & Kegiatan" },
+  { key: "skills", label: "Kemampuan" },
+  { key: "projects", label: "Proyek & Acara" },
   { key: "organizations", label: "Organisasi" },
-  { key: "gallery", label: "Galeri Foto" },
-  { key: "certificates", label: "Sertifikat" },
-  { key: "links", label: "Tautan" },
-  { key: "instagram", label: "Instagram" },
   { key: "education", label: "Pendidikan" },
+  { key: "certificates", label: "Sertifikat" },
+  { key: "gallery", label: "Galeri Foto" },
+  { key: "instagram", label: "Instagram Journal" },
   { key: "contact", label: "Kontak" },
   { key: "messages", label: "Pesan Masuk" },
 ];
@@ -292,36 +292,10 @@ export default function CmsDashboard({
 
           {tab === "hero" && (
             <div>
-              <h3 style={{ marginTop: 0 }}>Profil & Hero</h3>
-              <div className="cms-field">
-                <label>Badge Status</label>
-                <input
-                  className="field-input"
-                  value={draft.hero.status}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      hero: { ...draft.hero, status: e.target.value },
-                    })
-                  }
-                />
-              </div>
-              <div className="cms-field">
-                <label>Eyebrow (Nama & Lokasi)</label>
-                <input
-                  className="field-input"
-                  value={draft.hero.eyebrow}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      hero: { ...draft.hero, eyebrow: e.target.value },
-                    })
-                  }
-                />
-              </div>
+              <h3 style={{ marginTop: 0 }}>Hero &amp; Foto Profil</h3>
               <div className="grid2">
                 <div className="cms-field">
-                  <label>Headline Baris 1</label>
+                  <label>Nama Baris 1</label>
                   <input
                     className="field-input"
                     value={draft.hero.headlineLine1}
@@ -334,7 +308,7 @@ export default function CmsDashboard({
                   />
                 </div>
                 <div className="cms-field">
-                  <label>Headline Sorotan (Oranye)</label>
+                  <label>Nama Sorotan (Oranye)</label>
                   <input
                     className="field-input"
                     value={draft.hero.headlineHighlight}
@@ -351,20 +325,7 @@ export default function CmsDashboard({
                 </div>
               </div>
               <div className="cms-field">
-                <label>Headline Baris 3</label>
-                <input
-                  className="field-input"
-                  value={draft.hero.headlineLine2}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      hero: { ...draft.hero, headlineLine2: e.target.value },
-                    })
-                  }
-                />
-              </div>
-              <div className="cms-field">
-                <label>Deskripsi Hero</label>
+                <label>Deskripsi Singkat Hero</label>
                 <textarea
                   className="field-textarea"
                   rows={3}
@@ -375,6 +336,37 @@ export default function CmsDashboard({
                       hero: { ...draft.hero, description: e.target.value },
                     })
                   }
+                />
+              </div>
+              <div className="cms-field">
+                <label>URL File CV (opsional, untuk tombol Download CV)</label>
+                <input
+                  className="field-input"
+                  placeholder="Kosongkan untuk pakai CV bawaan (/cv/CV_Muhammad_Yusuf_Habibi.pdf)"
+                  value={
+                    draft.links?.find((l) =>
+                      l.title.toLowerCase().includes("cv")
+                    )?.url || ""
+                  }
+                  onChange={(e) => {
+                    const url = e.target.value;
+                    const existing = draft.links || [];
+                    const idx = existing.findIndex((l) =>
+                      l.title.toLowerCase().includes("cv")
+                    );
+                    const nextLinks = [...existing];
+                    if (idx >= 0) {
+                      nextLinks[idx] = { ...nextLinks[idx], url };
+                    } else {
+                      nextLinks.push({
+                        id: "link-cv",
+                        title: "CV",
+                        subtitle: "Curriculum Vitae",
+                        url,
+                      });
+                    }
+                    setDraft({ ...draft, links: nextLinks });
+                  }}
                 />
               </div>
               <div className="grid2">
@@ -436,36 +428,9 @@ export default function CmsDashboard({
 
           {tab === "about" && (
             <div>
-              <h3 style={{ marginTop: 0 }}>Tentang Saya</h3>
+              <h3 style={{ marginTop: 0 }}>Tentang &amp; Fokus Pekerjaan</h3>
               <div className="cms-field">
-                <label>Judul Bagian</label>
-                <input
-                  className="field-input"
-                  value={draft.about.title}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      about: { ...draft.about, title: e.target.value },
-                    })
-                  }
-                />
-              </div>
-              <div className="cms-field">
-                <label>Intro</label>
-                <textarea
-                  className="field-textarea"
-                  rows={2}
-                  value={draft.about.intro}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      about: { ...draft.about, intro: e.target.value },
-                    })
-                  }
-                />
-              </div>
-              <div className="cms-field">
-                <label>Profil Profesional (Paragraf 1)</label>
+                <label>Cerita Singkat (Paragraf 1)</label>
                 <textarea
                   className="field-textarea"
                   rows={4}
@@ -482,7 +447,7 @@ export default function CmsDashboard({
                 />
               </div>
               <div className="cms-field">
-                <label>Profil Profesional (Paragraf 2)</label>
+                <label>Cerita Singkat (Paragraf 2)</label>
                 <textarea
                   className="field-textarea"
                   rows={3}
@@ -498,6 +463,87 @@ export default function CmsDashboard({
                   }
                 />
               </div>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  margin: "18px 0 10px",
+                }}
+              >
+                <h4 style={{ margin: 0 }}>Fokus Pekerjaan</h4>
+                <button
+                  type="button"
+                  className="btn btn-small"
+                  onClick={() =>
+                    setDraft({
+                      ...draft,
+                      about: {
+                        ...draft.about,
+                        focusItems: [
+                          ...draft.about.focusItems,
+                          { title: "Fokus Baru", description: "Penjelasan..." },
+                        ],
+                      },
+                    })
+                  }
+                >
+                  + Tambah Fokus
+                </button>
+              </div>
+              {draft.about.focusItems.map((fi, idx) => (
+                <div className="cms-item-card" key={idx}>
+                  <div className="grid2">
+                    <div className="cms-field">
+                      <label>Judul Fokus</label>
+                      <input
+                        className="field-input"
+                        value={fi.title}
+                        onChange={(e) => {
+                          const next = [...draft.about.focusItems];
+                          next[idx] = { ...fi, title: e.target.value };
+                          setDraft({
+                            ...draft,
+                            about: { ...draft.about, focusItems: next },
+                          });
+                        }}
+                      />
+                    </div>
+                    <div className="cms-field">
+                      <label>Deskripsi</label>
+                      <input
+                        className="field-input"
+                        value={fi.description}
+                        onChange={(e) => {
+                          const next = [...draft.about.focusItems];
+                          next[idx] = { ...fi, description: e.target.value };
+                          setDraft({
+                            ...draft,
+                            about: { ...draft.about, focusItems: next },
+                          });
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-small btn-danger"
+                    onClick={() =>
+                      setDraft({
+                        ...draft,
+                        about: {
+                          ...draft.about,
+                          focusItems: draft.about.focusItems.filter(
+                            (_, i) => i !== idx
+                          ),
+                        },
+                      })
+                    }
+                  >
+                    Hapus
+                  </button>
+                </div>
+              ))}
             </div>
           )}
 
@@ -603,6 +649,68 @@ export default function CmsDashboard({
                   </button>
                 </div>
               ))}
+            </div>
+          )}
+
+          {tab === "skills" && (
+            <div>
+              <h3 style={{ marginTop: 0 }}>Kemampuan Teknis &amp; Personal</h3>
+              {draft.skillGroups.map((sg, idx) => (
+                <div className="cms-item-card" key={sg.id}>
+                  <div className="cms-field">
+                    <label>Kategori Kemampuan</label>
+                    <input
+                      className="field-input"
+                      value={sg.title}
+                      onChange={(e) => {
+                        const next = [...draft.skillGroups];
+                        next[idx] = { ...sg, title: e.target.value };
+                        setDraft({ ...draft, skillGroups: next });
+                      }}
+                    />
+                  </div>
+                  <div className="cms-field">
+                    <label>Daftar Kemampuan (pisahkan dengan koma)</label>
+                    <textarea
+                      className="field-textarea"
+                      rows={2}
+                      value={sg.items.join(", ")}
+                      onChange={(e) => {
+                        const next = [...draft.skillGroups];
+                        next[idx] = {
+                          ...sg,
+                          items: e.target.value
+                            .split(",")
+                            .map((s) => s.trim())
+                            .filter(Boolean),
+                        };
+                        setDraft({ ...draft, skillGroups: next });
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+              <div className="cms-item-card">
+                <div className="cms-field">
+                  <label>
+                    Kemampuan Personal &amp; Bahasa (pisahkan dengan koma)
+                  </label>
+                  <textarea
+                    className="field-textarea"
+                    rows={2}
+                    value={draft.personalSkills.join(", ")}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        personalSkills: e.target.value
+                          .split(",")
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                      })
+                    }
+                  />
+                </div>
+              </div>
             </div>
           )}
 
@@ -1028,7 +1136,7 @@ export default function CmsDashboard({
                   marginBottom: 14,
                 }}
               >
-                <h3 style={{ margin: 0 }}>Sertifikat & Penugasan</h3>
+                <h3 style={{ margin: 0 }}>Sertifikat &amp; Penugasan</h3>
                 <button
                   type="button"
                   className="btn btn-small"
@@ -1039,11 +1147,12 @@ export default function CmsDashboard({
                         ...draft.certificates,
                         {
                           id: `cert-${Date.now()}`,
-                          icon: "NEW",
+                          icon: "CERT",
                           title: "Sertifikat Baru",
-                          subtitle: "Penerbit · Tahun",
-                          meta: "Tahun",
+                          subtitle: "Penerbit · 01 Januari 2026",
+                          meta: "01 Januari 2026",
                           detail: "Keterangan detail sertifikat.",
+                          imageUrl: "",
                           documentUrl: "",
                         },
                       ],
@@ -1057,18 +1166,6 @@ export default function CmsDashboard({
                 <div className="cms-item-card" key={cert.id}>
                   <div className="grid2">
                     <div className="cms-field">
-                      <label>Kode Ikon (max 3-4 huruf)</label>
-                      <input
-                        className="field-input"
-                        value={cert.icon}
-                        onChange={(e) => {
-                          const next = [...draft.certificates];
-                          next[idx] = { ...cert, icon: e.target.value };
-                          setDraft({ ...draft, certificates: next });
-                        }}
-                      />
-                    </div>
-                    <div className="cms-field">
                       <label>Judul Sertifikat</label>
                       <input
                         className="field-input"
@@ -1076,6 +1173,18 @@ export default function CmsDashboard({
                         onChange={(e) => {
                           const next = [...draft.certificates];
                           next[idx] = { ...cert, title: e.target.value };
+                          setDraft({ ...draft, certificates: next });
+                        }}
+                      />
+                    </div>
+                    <div className="cms-field">
+                      <label>Tanggal / Meta (DD Bulan YYYY)</label>
+                      <input
+                        className="field-input"
+                        value={cert.meta}
+                        onChange={(e) => {
+                          const next = [...draft.certificates];
+                          next[idx] = { ...cert, meta: e.target.value };
                           setDraft({ ...draft, certificates: next });
                         }}
                       />
@@ -1107,7 +1216,9 @@ export default function CmsDashboard({
                     />
                   </div>
                   <div className="cms-field">
-                    <label>Gambar Sertifikat (URL atau Unggah untuk Card Overlay)</label>
+                    <label>
+                      Gambar Sertifikat (URL atau Unggah untuk Card Overlay)
+                    </label>
                     <input
                       className="field-input"
                       placeholder="https://... atau unggah file di bawah"
@@ -1163,111 +1274,6 @@ export default function CmsDashboard({
             </div>
           )}
 
-          {tab === "links" && (
-            <div>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: 14,
-                }}
-              >
-                <h3 style={{ margin: 0 }}>Tautan Pilihan</h3>
-                <button
-                  type="button"
-                  className="btn btn-small"
-                  onClick={() =>
-                    setDraft({
-                      ...draft,
-                      links: [
-                        ...draft.links,
-                        {
-                          id: `link-${Date.now()}`,
-                          title: "Tautan Baru",
-                          subtitle: "Deskripsi singkat",
-                          url: "https://",
-                          buttonLabel: "Buka tautan ↗",
-                        },
-                      ],
-                    })
-                  }
-                >
-                  + Tambah Tautan
-                </button>
-              </div>
-              {draft.links.map((lk, idx) => (
-                <div className="cms-item-card" key={lk.id}>
-                  <div className="grid2">
-                    <div className="cms-field">
-                      <label>Judul</label>
-                      <input
-                        className="field-input"
-                        value={lk.title}
-                        onChange={(e) => {
-                          const next = [...draft.links];
-                          next[idx] = { ...lk, title: e.target.value };
-                          setDraft({ ...draft, links: next });
-                        }}
-                      />
-                    </div>
-                    <div className="cms-field">
-                      <label>Subjudul</label>
-                      <input
-                        className="field-input"
-                        value={lk.subtitle}
-                        onChange={(e) => {
-                          const next = [...draft.links];
-                          next[idx] = { ...lk, subtitle: e.target.value };
-                          setDraft({ ...draft, links: next });
-                        }}
-                      />
-                    </div>
-                  </div>
-                  <div className="grid2">
-                    <div className="cms-field">
-                      <label>URL Tujuan</label>
-                      <input
-                        className="field-input"
-                        placeholder="https://... atau mailto:..."
-                        value={lk.url || ""}
-                        onChange={(e) => {
-                          const next = [...draft.links];
-                          next[idx] = { ...lk, url: e.target.value };
-                          setDraft({ ...draft, links: next });
-                        }}
-                      />
-                    </div>
-                    <div className="cms-field">
-                      <label>Teks Tombol</label>
-                      <input
-                        className="field-input"
-                        value={lk.buttonLabel || "Buka tautan ↗"}
-                        onChange={(e) => {
-                          const next = [...draft.links];
-                          next[idx] = { ...lk, buttonLabel: e.target.value };
-                          setDraft({ ...draft, links: next });
-                        }}
-                      />
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-small btn-danger"
-                    onClick={() =>
-                      setDraft({
-                        ...draft,
-                        links: draft.links.filter((l) => l.id !== lk.id),
-                      })
-                    }
-                  >
-                    Hapus
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-
           {tab === "instagram" && (
             <div>
               <div
@@ -1278,7 +1284,7 @@ export default function CmsDashboard({
                   marginBottom: 14,
                 }}
               >
-                <h3 style={{ margin: 0 }}>Instagram Journal</h3>
+                <h3 style={{ margin: 0 }}>Instagram Journal (Bisa Diurutkan)</h3>
                 <button
                   type="button"
                   className="btn btn-small"
@@ -1303,6 +1309,59 @@ export default function CmsDashboard({
               </div>
               {draft.instagram.map((ig, idx) => (
                 <div className="cms-item-card" key={ig.id}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginBottom: 10,
+                      gap: 8,
+                    }}
+                  >
+                    <span
+                      style={{
+                        color: "var(--orange)",
+                        fontSize: "0.82rem",
+                        fontWeight: 700,
+                      }}
+                    >
+                      Urutan #{idx + 1}
+                    </span>
+                    <div style={{ display: "flex", gap: 6 }}>
+                      <button
+                        type="button"
+                        className="btn btn-small"
+                        disabled={idx === 0}
+                        onClick={() => {
+                          if (idx === 0) return;
+                          const next = [...draft.instagram];
+                          [next[idx - 1], next[idx]] = [
+                            next[idx],
+                            next[idx - 1],
+                          ];
+                          setDraft({ ...draft, instagram: next });
+                        }}
+                      >
+                        ↑ Naik
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-small"
+                        disabled={idx === draft.instagram.length - 1}
+                        onClick={() => {
+                          if (idx === draft.instagram.length - 1) return;
+                          const next = [...draft.instagram];
+                          [next[idx], next[idx + 1]] = [
+                            next[idx + 1],
+                            next[idx],
+                          ];
+                          setDraft({ ...draft, instagram: next });
+                        }}
+                      >
+                        ↓ Turun
+                      </button>
+                    </div>
+                  </div>
                   <div className="grid2">
                     <div className="cms-field">
                       <label>Judul</label>
@@ -1449,7 +1508,34 @@ export default function CmsDashboard({
 
           {tab === "contact" && (
             <div>
-              <h3 style={{ marginTop: 0 }}>Kontak & Sosial Media</h3>
+              <h3 style={{ marginTop: 0 }}>Kontak &amp; Sosial Media</h3>
+              <div className="cms-field">
+                <label>Judul Kontak</label>
+                <input
+                  className="field-input"
+                  value={draft.contact.title}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      contact: { ...draft.contact, title: e.target.value },
+                    })
+                  }
+                />
+              </div>
+              <div className="cms-field">
+                <label>Deskripsi Ajakan Kontak</label>
+                <textarea
+                  className="field-textarea"
+                  rows={2}
+                  value={draft.contact.intro}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      contact: { ...draft.contact, intro: e.target.value },
+                    })
+                  }
+                />
+              </div>
               <div className="cms-field">
                 <label>Email</label>
                 <input
@@ -1463,47 +1549,107 @@ export default function CmsDashboard({
                   }
                 />
               </div>
-              <div className="cms-field">
-                <label>URL WhatsApp</label>
-                <input
-                  className="field-input"
-                  value={draft.contact.whatsappUrl}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      contact: { ...draft.contact, whatsappUrl: e.target.value },
-                    })
-                  }
-                />
+              <div className="grid2">
+                <div className="cms-field">
+                  <label>Nomor / Username WhatsApp</label>
+                  <input
+                    className="field-input"
+                    value={draft.contact.whatsappLabel}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        contact: {
+                          ...draft.contact,
+                          whatsappLabel: e.target.value,
+                        },
+                      })
+                    }
+                  />
+                </div>
+                <div className="cms-field">
+                  <label>URL WhatsApp</label>
+                  <input
+                    className="field-input"
+                    value={draft.contact.whatsappUrl}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        contact: {
+                          ...draft.contact,
+                          whatsappUrl: e.target.value,
+                        },
+                      })
+                    }
+                  />
+                </div>
               </div>
-              <div className="cms-field">
-                <label>URL LinkedIn</label>
-                <input
-                  className="field-input"
-                  value={draft.contact.linkedinUrl}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      contact: { ...draft.contact, linkedinUrl: e.target.value },
-                    })
-                  }
-                />
+              <div className="grid2">
+                <div className="cms-field">
+                  <label>Nama / Username LinkedIn</label>
+                  <input
+                    className="field-input"
+                    value={draft.contact.linkedinLabel}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        contact: {
+                          ...draft.contact,
+                          linkedinLabel: e.target.value,
+                        },
+                      })
+                    }
+                  />
+                </div>
+                <div className="cms-field">
+                  <label>URL LinkedIn</label>
+                  <input
+                    className="field-input"
+                    value={draft.contact.linkedinUrl}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        contact: {
+                          ...draft.contact,
+                          linkedinUrl: e.target.value,
+                        },
+                      })
+                    }
+                  />
+                </div>
               </div>
-              <div className="cms-field">
-                <label>URL Instagram</label>
-                <input
-                  className="field-input"
-                  value={draft.contact.instagramUrl}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      contact: {
-                        ...draft.contact,
-                        instagramUrl: e.target.value,
-                      },
-                    })
-                  }
-                />
+              <div className="grid2">
+                <div className="cms-field">
+                  <label>Username Instagram</label>
+                  <input
+                    className="field-input"
+                    value={draft.contact.instagramLabel}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        contact: {
+                          ...draft.contact,
+                          instagramLabel: e.target.value,
+                        },
+                      })
+                    }
+                  />
+                </div>
+                <div className="cms-field">
+                  <label>URL Instagram</label>
+                  <input
+                    className="field-input"
+                    value={draft.contact.instagramUrl}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        contact: {
+                          ...draft.contact,
+                          instagramUrl: e.target.value,
+                        },
+                      })
+                    }
+                  />
+                </div>
               </div>
             </div>
           )}

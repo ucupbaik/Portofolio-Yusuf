@@ -18,7 +18,6 @@ import {
   ProjectItem,
 } from "@/types/portfolio";
 import {
-  getCertIcon,
   SKILL_FA_ICONS,
   UI_ICONS,
 } from "@/lib/icons";
@@ -353,18 +352,10 @@ export default function PortfolioClient({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <motion.div
-                className="eyebrow"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.12, duration: 0.5 }}
-              >
-                Purwokerto, Jawa Tengah · Teknik Telekomunikasi
-              </motion.div>
               <motion.h1
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.65 }}
+                transition={{ delay: 0.15, duration: 0.65 }}
               >
                 {data.hero.headlineLine1 === "Di balik layar,"
                   ? "Muhammad"
@@ -497,10 +488,10 @@ export default function PortfolioClient({
         {/* TENTANG */}
         <section id="tentang">
           <motion.div className="wrap" {...sectionReveal}>
-            <div className="eyebrow">{data.about.eyebrow}</div>
+            <div className="eyebrow">Kenalan yuk</div>
             <h2 className="section-title">Teknologi &amp; jalannya acara.</h2>
             <p className="section-intro">
-              Lulusan Teknik Telekomunikasi berpengalaman dalam produksi siaran,
+              Lulusan Teknik Telekomunikasi yang aktif di produksi siaran,
               acara, dan multimedia audiovisual skala nasional hingga
               internasional.
             </p>
@@ -510,7 +501,7 @@ export default function PortfolioClient({
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.25 }}
               >
-                <h3>Profil profesional</h3>
+                <h3>Cerita singkat</h3>
                 <p className="about-text">{data.about.profileParagraph1}</p>
                 <p className="about-text" style={{ marginBottom: 0 }}>
                   {data.about.profileParagraph2}
@@ -537,10 +528,10 @@ export default function PortfolioClient({
         {/* PENGALAMAN */}
         <section id="pengalaman">
           <motion.div className="wrap" {...sectionReveal}>
-            <div className="eyebrow">Pengalaman profesional</div>
+            <div className="eyebrow">Pengalaman kerja</div>
             <h2 className="section-title">Peran &amp; tanggung jawab.</h2>
             <p className="section-intro">
-              Pengalaman kerja di bidang produksi siaran, acara, dan dukungan
+              Perjalanan kerja di bidang produksi siaran, acara, dan dukungan
               multimedia.
             </p>
             <div className="timeline">
@@ -795,11 +786,11 @@ export default function PortfolioClient({
         {/* SERTIFIKAT */}
         <section id="sertifikat">
           <motion.div className="wrap" {...sectionReveal}>
-            <div className="eyebrow">Sertifikasi &amp; penugasan resmi</div>
+            <div className="eyebrow">Sertifikat &amp; penugasan</div>
             <h2 className="section-title">Sertifikat &amp; surat tugas.</h2>
             <p className="section-intro">
-              Daftar sertifikat serta surat tugas resmi. Klik kartu untuk melihat
-              detail atau unggah gambar melalui CMS.
+              Kumpulan sertifikat dan surat tugas yang pernah aku pegang. Klik
+              kartu untuk lihat detailnya.
             </p>
             <div className="cert-grid">
               {data.certificates.map((cert, idx) => (
@@ -830,15 +821,10 @@ export default function PortfolioClient({
                       loading="lazy"
                     />
                   ) : (
-                    <div className="cert-card-placeholder">
-                      <FontAwesomeIcon icon={getCertIcon(cert.icon)} />
-                    </div>
+                    <div className="cert-card-placeholder" />
                   )}
                   <div className="cert-card-overlay" />
                   <div className="cert-card-body">
-                    <div className="cert-icon">
-                      <FontAwesomeIcon icon={getCertIcon(cert.icon)} />
-                    </div>
                     <h3>{cert.title}</h3>
                     <p>{cert.subtitle}</p>
                   </div>
@@ -851,11 +837,11 @@ export default function PortfolioClient({
         {/* GALERI */}
         <section id="galeri">
           <motion.div className="wrap" {...sectionReveal}>
-            <div className="eyebrow">Galeri dokumentasi</div>
+            <div className="eyebrow">Galeri</div>
             <h2 className="section-title">Dokumentasi kegiatan.</h2>
             <p className="section-intro">
-              Foto kegiatan, backstage, dan momen produksi yang dikelola melalui
-              CMS.
+              Momen di balik layar, backstage, dan suasana produksi yang aku
+              bagikan lewat CMS.
             </p>
             <div className="gallery-grid" id="galleryGrid">
               {data.gallery.map((tile, idx) => (
@@ -896,10 +882,9 @@ export default function PortfolioClient({
         <section id="instagram">
           <motion.div className="wrap" {...sectionReveal}>
             <div className="eyebrow">Instagram Journal</div>
-            <h2 className="section-title">Cerita yang saya bagikan.</h2>
+            <h2 className="section-title">Cerita yang aku bagikan.</h2>
             <p className="section-intro">
-              Postingan Instagram pilihan ditampilkan di sini dengan cover dan
-              tautan langsung.
+              Kumpulan postingan Instagram pilihan beserta tautan langsungnya.
             </p>
             <div className="insta-grid">
               {data.instagram.map((ig) => (
@@ -913,19 +898,26 @@ export default function PortfolioClient({
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={ig.coverUrl} alt={ig.title} />
                     ) : (
-                      <div style={{ display: "grid", gap: 10, placeItems: "center" }}>
+                      <div
+                        style={{
+                          display: "grid",
+                          gap: 10,
+                          placeItems: "center",
+                          padding: 20,
+                        }}
+                      >
                         <FontAwesomeIcon
                           icon={UI_ICONS.instagram}
                           style={{ fontSize: "2rem", color: "var(--orange)" }}
                         />
                         <span>
-                          Posting Instagram akan ditampilkan di sini setelah
+                          Posting Instagram akan tampil di sini setelah
                           ditambahkan.
                         </span>
                       </div>
                     )}
                   </div>
-                  <div>
+                  <div className="insta-card-body">
                     <b>{ig.title}</b>
                     <p>{ig.caption}</p>
                     <a
@@ -950,9 +942,12 @@ export default function PortfolioClient({
             <div className="contact-box">
               <div className="contact-unified-grid">
                 <div>
-                  <div className="eyebrow">{data.contact.eyebrow}</div>
+                  <div className="eyebrow">Yuk ngobrol</div>
                   <h2 style={{ whiteSpace: "pre-line" }}>
-                    {data.contact.title}
+                    {data.contact.title ===
+                    "Siap terlibat dalam\nproyek berikutnya."
+                      ? "Siap gabung di\nproject berikutnya."
+                      : data.contact.title}
                   </h2>
                   <p className="section-intro" style={{ marginBottom: 0 }}>
                     {data.contact.intro}
